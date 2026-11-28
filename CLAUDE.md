@@ -14,9 +14,10 @@ Once a month João uploads the Excel with that month's special prices. Claude ow
 | 3a | `graphic-designer` | `output/YYYY-MM/*.pdf` (es, pt) |
 | 3b | `social-media-manager` | `output/YYYY-MM/social/` |
 | 3c | `email-marketing-expert` | `output/YYYY-MM/email/` |
-| 4 | `commercial-manager` | numbers sign-off across everything in 3a–3c |
+| 3d | `sales-engagement-manager` | `output/YYYY-MM/deck/` → partner deck artifact (PowerPoint download) |
+| 4 | `commercial-manager` | numbers sign-off across everything in 3a–3d |
 
-Steps 3a–3c run in parallel. If step 4 finds a mismatch, it goes back to the owner of that asset, and nothing is delivered until it's clean.
+Steps 3a–3d run in parallel. If step 4 finds a mismatch, it goes back to the owner of that asset, and nothing is delivered until it's clean.
 
 ## The promo code rule
 The promo code (e.g. BCALAC-2027) and other trade jargon such as "BCA" appear **only in the PDF rate sheet**. Never in emails, social images or captions, in any language. João's rule, 28 Nov 2026.

@@ -1,0 +1,12 @@
+{
+  "name": "latam-special-prices",
+  "private": true,
+  "type": "module",
+  "description": "AmaWaterways LATAM monthly special-price assets: rate sheet, social, email, partner deck.",
+  "dependencies": {
+    "d3-geo": "3.1.1",
+    "topojson-client": "3.1.0",
+    "world-atlas": "2.0.2",
+    "sane-topojson": "4.0.0"
+  }
+}

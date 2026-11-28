@@ -11,3 +11,5 @@ template/fonts/licensed/
 
 # Official brand assets (logo): used in builds, not redistributed from this public repo
 template/assets/
+
+node_modules/

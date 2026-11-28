@@ -24,7 +24,10 @@ Steps 3a–3c run in parallel. If step 4 finds a mismatch, it goes back to the o
 - Close with a short summary: how many sailings, the hero sailings and why, anything dropped by validation, and the open questions.
 
 ## Brand
-Navy `#0D2240`, gold `#C09A5B`, off-white `#F7F4EE`, muted `#5A6A7A`. Cormorant Garamond for display, Inter for text, both embedded from `latam-special-prices/template/fonts/`. If official AmaWaterways logo or font files are provided, they replace these. See `template/README.md`.
+Brand red `#B3503D` (sampled from the logo in João's published PDF; replace it with the official value when we get it), ink `#1C2B39`, warm paper `#F8F5F0`, muted `#6B7480`, hairlines `#E6E0D6`. Cormorant Garamond for display, Inter for text, both embedded from `latam-special-prices/template/fonts/`. If official AmaWaterways logo or font files are provided, they replace these. See `template/README.md`.
 
 ## Languages
-Spanish (neutral LATAM) and Brazilian Portuguese, each written natively. English only on request.
+The trade sheet is published in Spanish. Portuguese and English are available in the build (`es|pt|en`) when João asks for them.
+
+## Reference
+The format we replace is the one João publishes on Widen (for example "Tarifa-Especial-LATAM-2027.pdf", BCALAC-2027). It's a one-page Excel export for travel advisors: promo code, offer tiers, how to apply, terms, then the list of sailings. Our version keeps that content and order, and presents it properly.

@@ -2,3 +2,6 @@ data/raw/
 *.xlsx
 *.xls
 *.csv
+# Real monthly data and outputs stay out of this public repo until João decides where they live
+data/20*/
+output/20*/

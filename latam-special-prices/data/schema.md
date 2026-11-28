@@ -3,45 +3,33 @@
 ## `data/YYYY-MM/sailings.json` (Commercial Manager)
 ```json
 {
-  "month": "2026-12",
-  "validUntil": "2026-12-31",
+  "month": "2026-11",
+  "updated": "2026-11-02",
+  "updatedBy": "JM/JR",
   "currency": "USD",
-  "priceBasis": "per person, double occupancy, cruise only",
-  "showBrochurePrice": true,
+  "offer": {
+    "code": "BCALAC-2027",
+    "category": "BCA",
+    "tiers": [
+      { "key": "ventana", "price": 2199 },
+      { "key": "balcon_frances", "price": 2799 },
+      { "key": "doble_balcon", "price": 3199 }
+    ],
+    "extras": { "year": 2027, "gratuities": 245, "taxes": 280 },
+    "commission": "standard", "fit": true, "groups": false, "singleSupplementPct": 50
+  },
   "sailings": [
     {
-      "sourceRow": 5,
-      "region": "Danube",
-      "itinerary": "Enchanting Danube",
-      "ship": "AmaMagna",
-      "embark": "Vilshofen",
-      "disembark": "Budapest",
-      "departure": "2027-04-12",
-      "nights": 7,
-      "category": "Category A",
-      "brochure": 5299,
-      "special": 3999,
-      "notes": ""
+      "sourceRow": 1, "ship": "AmaVenita", "itinerary": "City Escapes: The Rhine",
+      "embark": "Basel", "disembark": "Amsterdam",
+      "departure": "2027-01-28", "return": "2027-02-04", "nights": 7, "sheetDays": 7,
+      "notes": "",
+      "prices": { "ventana": 2199, "balcon_frances": 2799, "doble_balcon": 3199 }
     }
   ]
 }
 ```
-- `region` groups the PDF. Use English keys (Danube, Rhine, Seine, Douro, Mekong, Nile…). The template translates them.
-- Prices are whole numbers in `currency`. `brochure` may be `null` when only the special price is published.
-- Sort order in the PDF: region (in the order regions first appear in the file), then departure date.
+The PDF sorts by departure date and groups by month.
 
 ## `data/YYYY-MM/copy.json` (Marketing Manager)
-```json
-{
-  "es": {
-    "title": "Tarifas Especiales",
-    "subtitle": "Diciembre 2026 · Latinoamérica",
-    "intro": "…",
-    "terms": "…",
-    "contactName": "João Miranda",
-    "contactLine": "…"
-  },
-  "pt": { "…": "same keys" },
-  "campaign": { "theme": "…", "keyMessage": "…", "heroSourceRows": [5, 12, 18] }
-}
-```
+One block per language (`es`, plus `pt`/`en` on request) with: `title`, `subtitle`, `tierLabels`, `perPerson`, `extrasLine`, `howToApply`, `validity`, `facts` (label/value pairs), and `terms` (a list).

@@ -198,6 +198,7 @@ ${ssRows.length ? `<p class="small legend"><span class="vv">■</span> ${esc(f(T
 
 // 5. Regions: an opener per region, then one slide per itinerary with its route map
 // Route maps are João's files: template/route-maps.json maps an itinerary name to an uploaded /_blob/… url.
+// route-maps.json holds the Spanish deck's urls; another language's deck maps them to its own copies via deck-assets.json mapBlobs.
 // Until a map is set, the slide carries an empty, sized image frame (alt text names the itinerary).
 const ROUTE_MAPS = JSON.parse(readFileSync(join(ROOT, 'template', 'route-maps.json'), 'utf8'));
 const slug = (t) => t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 56);
@@ -213,7 +214,7 @@ for (const r of regions) {
   for (const { it, rows } of itRows) {
     const id = `i-${slug(it)}`;
     const dirs = [...new Set(rows.map((s) => `${portName(s.embark)} – ${portName(s.disembark)}`))];
-    const src = ROUTE_MAPS[it];
+    const src = ROUTE_MAPS[it] && ((deckCfg.mapBlobs || {})[ROUTE_MAPS[it]] || ROUTE_MAPS[it]);
     if (!src) missingMaps.push(it);
     const mapEl = src
       ? `<img class="route-map" src="${src}" alt="${esc(f(T.routeMapAlt, { name: it }))}">`

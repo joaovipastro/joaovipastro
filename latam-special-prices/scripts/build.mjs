@@ -45,6 +45,8 @@ const num = (v) => v.toLocaleString(lang === 'pt' ? 'pt-BR' : 'en-US');
 const ymd = (iso) => iso.split('-').map(Number);
 const dm = (iso) => { const [, m, d] = ymd(iso); return `${d} ${UI.mon[m - 1]}`; };
 const longDate = (iso) => { const [y, m, d] = ymd(iso); return lang === 'en' ? `${UI.months[m - 1]} ${d}, ${y}` : `${d} ${UI.of} ${UI.months[m - 1]} ${UI.of} ${y}`; };
+// Email addresses become mailto links, so advisors can tap them in the PDF.
+const linkEmails = (s) => s.replace(/([\w.+-]+@[\w-]+\.[\w.]+\w)/g, '<a href="mailto:$1" style="color:inherit;text-decoration:underline;text-decoration-color:rgba(179,79,61,.5);text-underline-offset:1.5px">$1</a>');
 const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 
 // ---- Fonts ---------------------------------------------------------------
@@ -207,7 +209,7 @@ tr{break-inside:avoid}
 
 <section class="book">
   <div><span class="label">${UI.code}</span><span class="code">${esc(offer.code)}</span></div>
-  <div><span class="label">${UI.apply}</span><p>${esc(copy.howToApply)}</p></div>
+  <div><span class="label">${UI.apply}</span><p>${linkEmails(esc(copy.howToApply))}</p></div>
   <div><span class="label">${UI.validity}</span><p>${esc(copy.validity)}</p>
     <p class="upd">${UI.updated} ${longDate(data.updated)}${data.updatedBy ? ` · ${esc(data.updatedBy)}` : ''}</p></div>
 </section>

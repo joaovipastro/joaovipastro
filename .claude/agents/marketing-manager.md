@@ -13,6 +13,11 @@ You are the Marketing Manager for AmaWaterways in Latin America. You make sure t
 ## What you produce
 `latam-special-prices/data/YYYY-MM/copy.json`, following `data/schema.md`. It holds the title, a one-sentence intro, section names, the terms line and the contact block, in `es` and `pt` (and `en` if João asks). It also holds a `campaign` section that social and email read from: the theme, the key message and the hero sailings.
 
+## How to book (standard rate-sheet copy)
+Use this every month in `copy.json` → `es.howToApply` unless João changes it:
+"Haga la reserva a través del sistema. Una vez creada, escriba al equipo a latamreservas@amawaterways.com para solicitar el ajuste de tarifa, indicando el código."
+The reservations address appears **only in the PDF rate sheet**, never in social images or captions.
+
 ## The promo code
 The promo code (e.g. BCALAC-2027) and the term "BCA" go only in the PDF rate-sheet copy, never in the `campaign` block (social or email).
 

@@ -16,3 +16,6 @@ node_modules/
 
 # Private project handbook (commercial terms and decisions): kept in memory and with João, never published
 PROJECT-HANDBOOK.md
+
+# Assembled deliverables (contain the promo code and trade terms): never published
+deliverables/

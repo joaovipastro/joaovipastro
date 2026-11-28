@@ -83,7 +83,8 @@ const html = `<!doctype html><html lang="${lang}"><head><meta charset="utf-8">
 @font-face{font-family:'Cormorant';src:url(data:font/woff2;base64,${font('Cormorant-Garamond.woff2')}) format('woff2');font-weight:300 700}
 @font-face{font-family:'Cormorant';src:url(data:font/woff2;base64,${font('Cormorant-Garamond-Italic.woff2')}) format('woff2');font-weight:300 700;font-style:italic}
 @font-face{font-family:'Inter';src:url(data:font/woff2;base64,${font('Inter.woff2')}) format('woff2');font-weight:100 900}
-:root{--ink:#1C2B39;--brand:#B3503D;--brand-soft:#F4E6E1;--paper:#F8F5F0;--muted:#6B7480;--line:#E6E0D6}
+/* Official AmaWaterways palette: brand/amawaterways-palette.md */
+:root{--ink:#231A11;--brand:#B34F3D;--ivory:#E8E6D8;--silenzio:#F5F5F5;--allegretto:#A48E7E;--muted:rgba(35,26,17,.7);--line:#E8E6D8}
 @page{size:A4;margin:12mm 12mm 14mm}
 *{box-sizing:border-box}
 html,body{margin:0;color:var(--ink);font:400 7.6pt/1.3 Inter,Arial,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -94,7 +95,7 @@ header{display:flex;justify-content:space-between;align-items:flex-end;padding-b
 h1{font:500 21pt/1 Cormorant,Georgia,serif;margin:0}
 .sub{font:600 7pt Inter;letter-spacing:.2em;text-transform:uppercase;color:var(--brand);margin-top:1.6mm}
 .tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:3mm;margin:5mm 0 2mm}
-.tier{background:var(--paper);padding:4mm 5mm 3.6mm;border-top:2px solid var(--brand)}
+.tier{background:var(--ivory);padding:4mm 5mm 3.6mm;border-top:2px solid var(--brand)}
 .tier .k{font:600 6.6pt Inter;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
 .tier .v{font:500 22pt/1.05 Cormorant,Georgia,serif;margin-top:1.5mm}
 .tier .v small{font:400 7pt Inter;color:var(--muted);margin-left:1.5mm}
@@ -111,14 +112,14 @@ h2 small{font:600 6pt Inter;letter-spacing:.16em;text-transform:uppercase;color:
 h2::after{content:"";flex:1;height:1px;background:var(--line);transform:translateY(-1mm)}
 table{width:100%;border-collapse:collapse;table-layout:fixed}
 thead{display:table-header-group}
-th{font:600 5.9pt Inter;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-align:left;padding:0 1.6mm 1mm;border-bottom:1px solid var(--ink)}
+th{font:600 5.9pt Inter;letter-spacing:.1em;text-transform:uppercase;color:var(--allegretto);text-align:left;padding:0 1.6mm 1mm;border-bottom:1px solid var(--ink)}
 td{padding:.62mm 1.6mm;border-bottom:1px solid var(--line);vertical-align:baseline}
 tr{break-inside:avoid}
 .c{text-align:center}.r{text-align:right}
 .d{white-space:nowrap;font-variant-numeric:tabular-nums}
 .ship{font-weight:600}
 .muted{color:var(--muted)}.arrow{color:var(--brand)}
-.tag{white-space:nowrap;display:inline-block;font:600 5.6pt Inter;letter-spacing:.08em;text-transform:uppercase;color:var(--brand);background:var(--brand-soft);padding:.3mm 1.4mm;border-radius:1mm;vertical-align:.2mm}
+.tag{white-space:nowrap;display:inline-block;font:600 5.6pt Inter;letter-spacing:.08em;text-transform:uppercase;color:var(--brand);background:var(--ivory);padding:.3mm 1.4mm;border-radius:1mm;vertical-align:.2mm}
 .price{font-weight:600;white-space:nowrap}
 .terms{font-size:7pt;break-inside:avoid;margin-top:4mm;padding-top:3mm;border-top:1.2px solid var(--brand);display:grid;grid-template-columns:1fr 1.25fr;gap:2.5mm 8mm}
 .terms h3{grid-column:1/-1;font:500 13pt Cormorant,Georgia,serif;margin:0}
@@ -158,7 +159,7 @@ await page.evaluate(() => document.fonts.ready);
 await page.pdf({
   path: join(outDir, `${base}.pdf`), format: 'A4', printBackground: true, preferCSSPageSize: true,
   displayHeaderFooter: true, headerTemplate: '<span></span>',
-  footerTemplate: `<div style="width:100%;font:6.5pt Arial;color:#6B7480;padding:0 12mm;display:flex;justify-content:space-between">
+  footerTemplate: `<div style="width:100%;font:6.5pt Arial;color:#A48E7E;padding:0 12mm;display:flex;justify-content:space-between">
     <span>AmaWaterways · ${esc(offer.code)} · ${UI.updated} ${fullDate(data.updated)}</span>
     <span>${UI.page} <span class="pageNumber"></span> ${UI.of} <span class="totalPages"></span></span></div>`,
 });

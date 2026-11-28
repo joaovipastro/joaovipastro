@@ -24,7 +24,7 @@ Steps 3a–3c run in parallel. If step 4 finds a mismatch, it goes back to the o
 - Close with a short summary: how many sailings, the hero sailings and why, anything dropped by validation, and the open questions.
 
 ## Brand
-Brand red `#B3503D` (sampled from the logo in João's published PDF; replace it with the official value when we get it), ink `#1C2B39`, warm paper `#F8F5F0`, muted `#6B7480`, hairlines `#E6E0D6`. Cormorant Garamond for display, Inter for text, both embedded from `latam-special-prices/template/fonts/`. If official AmaWaterways logo or font files are provided, they replace these. See `template/README.md`.
+**Official AmaWaterways palette only: `brand/amawaterways-palette.md`** (Vivace `#B34F3D`, Ivory `#E8E6D8`, Bassoon `#231A11`, Allegretto `#A48E7E`, Silenzio `#F5F5F5`, plus the rest of the primary and secondary palettes). Never invent colours outside it. Cormorant Garamond for display, Inter for text, both embedded from `latam-special-prices/template/fonts/`. If official AmaWaterways logo or font files are provided, they replace these. See `template/README.md`.
 
 ## Languages
 The trade sheet is published in Spanish. Portuguese and English are available in the build (`es|pt|en`) when João asks for them.

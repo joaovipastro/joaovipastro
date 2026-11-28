@@ -1,0 +1,45 @@
+# AmaWaterways colour palette (official)
+
+Source: "Colour Palette Overview" (`ama_brand_colors_2025 September`), supplied by João on 2026-11-28. **This is the only palette for AmaWaterways work. Don't invent colours, and don't create new accents outside it.**
+
+> "Our colors help distinguish us in the category and consistency is essential. The primary palette leans into warmth, romance and flow — core elements of our brand."
+
+## Primary palette
+| Name | Pantone (Coated) | CMYK | RGB | HEX |
+|---|---|---|---|---|
+| **Vivace** (logo red) | 8901 | 22 80 80 11 | 179 79 61 | `#B34F3D` |
+| **Ivory** | 9225 | 7 7 14 0 | 232 229 216 | `#E8E6D8` |
+| **Allegretto** | 7530 | 36 41 49 4 | 164 142 126 | `#A48E7E` |
+| **Bassoon** | Black 4 | 64 67 71 79 | 35 26 20 | `#231A11` ¹ |
+| **Blue Danube** | 291 ² | 25 2 1 0 | 186 224 246 | `#BAE0F6` |
+| **Baroque** | 7609 | 37 89 79 56 | 91 28 28 | `#5B1C1C` |
+| **Brass** | 871 | 38 41 83 10 | 156 134 71 | `#9C8647` |
+| **Nocturne** | Black 6 | 73 67 66 82 | 18 18 18 | `#121212` |
+| **Silenzio** | — | 0 0 0 4 | 245 245 245 | `#F5F5F5` |
+
+## Secondary palette (evokes the regions; Blue Danube and Baroque bridge both palettes)
+| Name | Pantone (Coated) | CMYK | RGB | HEX |
+|---|---|---|---|---|
+| **Riverbed** | 5395 | 87 68 57 62 | 21 41 50 | `#1B2932` ¹ |
+| **Timbre** | 5255 | 79 78 49 53 | 47 41 61 | `#2F293D` |
+| **Sonata** | 7586 | 36 78 89 44 | 109 53 31 | `#6D351F` |
+| **Celesta** | 2073 | 24 31 0 0 | 195 174 246 | `#C3AEF6` |
+| **Aria** | 7410 | 0 31 49 4 | 245 170 125 | `#F5AA7E` |
+| **Overture** | 1365 | 3 36 76 0 | 243 173 85 | `#F3AD55` |
+| **Andante** | 627 | 73 59 69 66 | 37 45 39 | `#252D27` |
+| **Dolce** | 1765 | 0 48 30 0 | 251 157 152 | `#FB9D98` |
+| **Fermata** | 600 | 5 5 43 0 | 243 230 164 | `#F3E6A4` |
+| **Capriccio** | 7486 | 24 0 46 0 | 198 243 164 | `#C6F3A4` |
+
+¹ Inconsistent in the source sheet. Bassoon's RGB works out to `#231A14` and Riverbed's to `#152932`. We use the printed HEX until João confirms.
+² Page 2 lists Blue Danube as Pantone 544, CMYK 24 9 0 4.
+
+## How the LATAM rate sheet uses it
+| Role | Colour |
+|---|---|
+| Accent: rules, promo code, month labels, tags | Vivace `#B34F3D` |
+| Body text and headings | Bassoon `#231A11` |
+| Secondary text | Bassoon at 70% (a tint of a brand colour, never a new grey) |
+| Price cards, tag fill, zebra | Ivory `#E8E6D8` (cards), Silenzio `#F5F5F5` |
+| Hairlines | Ivory `#E8E6D8` |
+| Column labels | Allegretto `#A48E7E`, used only at small-caps label size |

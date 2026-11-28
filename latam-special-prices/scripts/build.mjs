@@ -69,9 +69,12 @@ const body = hasMontreal
   : `@font-face{font-family:Body;src:url(data:font/woff2;base64,${b64(join(FONTS, 'Hanken-Grotesk.woff2'))}) format('woff2');font-weight:300 700}
 @font-face{font-family:Body;src:url(data:font/woff2;base64,${b64(join(FONTS, 'Hanken-Grotesk-Italic.woff2'))}) format('woff2');font-weight:300 700;font-style:italic}`;
 
-const logoPath = join(ROOT, 'template', 'assets', 'logo.svg');
-const logo = existsSync(logoPath)
-  ? `<img class="logo" src="data:image/svg+xml;base64,${b64(logoPath)}" alt="AmaWaterways">`
+// Official Vivace logo, top left. template/assets/logo.svg (preferred) or logo.png.
+const logoFile = [['logo.svg', 'image/svg+xml'], ['logo.png', 'image/png']]
+  .map(([f, t]) => [join(ROOT, 'template', 'assets', f), t]).find(([p]) => existsSync(p));
+if (!logoFile) console.warn('WARNING: no logo in template/assets/ — using a typed wordmark placeholder. Not brand-final.');
+const logo = logoFile
+  ? `<img class="logo" src="data:${logoFile[1]};base64,${b64(logoFile[0])}" alt="AmaWaterways">`
   : `<span class="wordmark">AmaWaterways</span>`;
 
 // ---- Data shaping ----------------------------------------------------------
@@ -133,9 +136,9 @@ ${body}
 @page{size:A4;margin:15mm 16mm 17mm}
 *{box-sizing:border-box}
 html,body{margin:0;color:var(--bassoon);font:400 7.6pt/1.3 Body,Helvetica,sans-serif;font-feature-settings:"tnum" 0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.top{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:2.6mm;border-bottom:.6pt solid var(--bassoon)}
+.top{display:flex;justify-content:space-between;align-items:flex-end;padding-bottom:2.6mm;border-bottom:.6pt solid var(--bassoon)}
 .wordmark{font:400 15pt/1 Display,Georgia,serif;color:var(--vivace);letter-spacing:-.01em}
-.logo{height:9mm}
+.logo{height:8.5mm;width:auto;display:block}
 .top .meta{font-size:7.2pt;color:var(--soft)}
 .hero{display:grid;grid-template-columns:1.3fr 1fr;gap:12mm;margin:9mm 0 0;align-items:end}
 .kicker{font:italic 400 10.5pt Display,Georgia,serif;color:var(--vivace);margin:0 0 2.5mm}

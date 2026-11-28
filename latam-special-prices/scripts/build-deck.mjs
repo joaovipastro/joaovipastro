@@ -153,8 +153,15 @@ function map({ w, h, routes, labels, minSpan, pad = 70, labelSize = 26, tags = [
 
 // ---------- slide parts ----------
 const LOGO = deckCfg.logo, LOGO_IV = deckCfg.logoIvory;
-const footer = (dark) => `<div class="foot"><p class="foot-t">${esc(f(T.footer, { span: cap(span) }))}</p><img class="foot-logo" src="${dark ? LOGO_IV : LOGO}" alt="AmaWaterways"></div>`;
-const section = (id, cls, inner, notes) => `<section id="${id}" class="${cls}">\n${inner}\n${notes ? `<aside>${esc(notes)}</aside>\n` : ''}</section>\n`;
+// João, 28 Nov 2026: the AmaWaterways logo sits top left on every slide (cover and closing carry the large version).
+const footer = () => `<div class="foot"><p class="foot-t">${esc(f(T.footer, { span: cap(span) }))}</p></div>`;
+const section = (id, cls, inner, notes) => {
+  const dark = /riverbed|baroque/.test(cls);
+  const logo = /\bcover\b/.test(cls) ? '' : `<img class="top-logo" src="${dark ? LOGO_IV : LOGO}" alt="AmaWaterways">`;
+  return `<section id="${id}" class="${cls}">\n${logo}${inner}\n${notes ? `<aside>${esc(notes)}</aside>\n` : ''}</section>\n`;
+};
+// João, 28 Nov 2026: every itinerary slide ends with the three promo prices on one line, conditions just below.
+const priceBand = () => `<div class="pband"><p class="pline">${offer.tiers.map((t) => `<span class="pt"><span class="pn">${esc(es.tierLabels[t.key])}</span> <span class="pp">${money(t.price)}</span></span>`).join('<span class="psep">·</span>')}<span class="pper">${esc(es.perPerson)}</span></p><p class="pcond">${esc(es.extrasLine)}</p></div>`;
 const rateList = (dark) => `<div class="rates${dark ? ' dark' : ''}">${offer.tiers.map((t) => `<div class="rate"><p class="rname">${esc(es.tierLabels[t.key])}</p><div class="leader"></div><p class="rprice">${money(t.price)}</p></div>`).join('')}</div>`;
 const basis = f(T.basis, { taxes: money(ex.taxes), gratuities: money(ex.gratuities), year: ex.year });
 const ships = (rows) => [...new Set(rows.map((s) => s.ship))].sort().join(', ');
@@ -224,13 +231,13 @@ for (const r of regions) {
 <h2 class="rt-h">${esc(it)}</h2>
 <p class="rt-route">${dirs.map(esc).join('<br>')}</p>
 <p class="rt-ships">${nights.length === 1 ? `${f(T.nights, { n: nights[0] })} · ` : ''}${esc(ships(rows))}</p>
-<div class="dlist">${rows.map((s) => `<div class="drow"><p class="dd">${range(s.departure, s.return)}</p><p class="ds">${esc(s.ship)}${dirs.length > 1 ? ` · ${esc(portName(s.embark))} – ${esc(portName(s.disembark))}` : ''}${s.notes ? ` · <i>${esc(s.notes)}</i>` : ''}</p></div>`).join('')}</div>
-</div></div>${footer(false)}`, ''));
+<div class="dlist${rows.length > 7 ? ' two-c' : ''}">${rows.map((s) => `<div class="drow"><p class="dd">${range(s.departure, s.return)}</p><p class="ds">${esc(s.ship)}${dirs.length > 1 ? ` · ${esc(portName(s.embark))} – ${esc(portName(s.disembark))}` : ''}${s.notes ? ` · <i>${esc(s.notes)}</i>` : ''}</p></div>`).join('')}</div>
+</div></div>${priceBand()}${footer(false)}`, ''));
   }
 }
 
 // 6. Semana Santa
-if (ssRows.length) add('semana-santa', section('semana-santa', 'slide baroque', `<p class="eyebrow light">${esc(f(T.semanaSanta.eyebrow, { year: last[0] }))}</p><h2 class="light">${esc(f(T.semanaSanta.headline, { n: ssRows.length }))}</h2>${table(ssRows, true)}${footer(true)}`,
+if (ssRows.length) add('semana-santa', section('semana-santa', 'slide baroque', `<p class="eyebrow light">${esc(f(T.semanaSanta.eyebrow, { year: last[0] }))}</p><h2 class="light">${esc(f(T.semanaSanta.headline, { n: ssRows.length }))}</h2><div class="sslist">${Object.values(ssRows.reduce((g, s) => { const k = s.departure + s.return; (g[k] = g[k] || []).push(s); return g; }, {})).map((g) => `<div class="ss-g"><p class="ss-d">${range(g[0].departure, g[0].return)}</p><div class="ss-its">${g.map((s) => `<p class="ss-i">${esc(s.itinerary)}<span class="ss-s">${esc(s.ship)} · ${esc(portName(s.embark))} – ${esc(portName(s.disembark))}</span></p>`).join('')}</div></div>`).join('')}</div>${footer(true)}`,
   T.semanaSanta.notes));
 
 // 7. Mid-year holidays (July)
@@ -328,7 +335,7 @@ h2{font-size:72px;line-height:1.05;margin:0 0 32px}
 .op-it{display:flex;align-items:baseline;gap:24px;padding:12px 0;border-top:2px solid ${C.allegretto}}
 .op-n{font-family:'GT Alpina',Georgia,serif;font-size:40px;margin:0;width:56px;color:${C.ivory};line-height:1}
 .op-t{font-family:'GT Alpina',Georgia,serif;font-size:32px;margin:0;line-height:1.2;color:${C.ivory}}
-.rt{display:flex;gap:64px;align-items:center;height:792px}
+.rt{display:flex;gap:64px;align-items:center;height:700px}
 .route-map{flex:none;width:1000px;height:457px;object-fit:cover;background:${C.silenzio}}
 .rt-col{flex:1}
 .rt-h{font-size:56px;line-height:1.08;margin:0 0 20px}
@@ -341,7 +348,24 @@ h2{font-size:72px;line-height:1.05;margin:0 0 32px}
 .foot{position:absolute;left:128px;bottom:64px;width:1664px;display:flex;justify-content:space-between;align-items:flex-end}
 .foot-t{font-size:24px;margin:0;color:${C.bassoon};opacity:.7}
 .riverbed .foot-t,.baroque .foot-t{color:${C.ivory}}
-.foot-logo{width:280px;height:37px;object-fit:contain}
+.top-logo{position:absolute;left:128px;top:52px;width:280px;height:37px;object-fit:contain;object-position:left center}
+.pband{position:absolute;left:128px;right:128px;bottom:118px;border-top:2px solid ${C.allegretto};padding-top:18px}
+.pline{margin:0;font-family:'GT Alpina',Georgia,serif;font-size:34px;line-height:1.2;white-space:nowrap}
+.pn{color:${C.bassoon}}
+.pp{color:${C.vivace}}
+.psep{color:${C.allegretto};margin:0 22px}
+.pper{font-family:'GT Alpina Italic',Georgia,serif;font-size:26px;margin-left:28px;color:${C.bassoon}}
+.pcond{margin:8px 0 0;font-size:22px;line-height:1.35;color:${C.bassoon};opacity:.8}
+.sslist{display:flex;flex-direction:column;margin-top:16px;max-width:1500px}
+.ss-g{display:flex;gap:48px;padding:16px 0;border-top:1px solid ${C.allegretto}}
+.ss-d{font-family:'GT Alpina Italic',Georgia,serif;font-size:32px;margin:0;width:300px;flex:none;line-height:1.3;color:${C.ivory}}
+.ss-its{flex:1;display:flex;flex-direction:column;gap:6px}
+.ss-i{font-family:'GT Alpina',Georgia,serif;font-size:32px;margin:0;line-height:1.3;color:${C.ivory};display:flex;justify-content:space-between;align-items:baseline;gap:32px}
+.ss-s{font-family:'PP Neue Montreal',Arial,sans-serif;font-size:22px;color:${C.ivory};opacity:.75;white-space:nowrap}
+.dlist.two-c{display:grid;grid-template-columns:1fr 1fr;column-gap:32px}
+.dlist.two-c .dd{width:auto;font-size:24px}
+.dlist.two-c .drow{flex-direction:column;gap:2px;padding:6px 0}
+.dlist.two-c .ds{font-size:20px}
 `;
 
 // ---------- write ----------

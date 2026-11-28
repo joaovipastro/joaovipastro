@@ -33,3 +33,20 @@ The PDF sorts by departure date and groups by month.
 
 ## `data/YYYY-MM/copy.json` (Marketing Manager)
 One block per language (`es`, plus `pt`/`en` on request) with: `title`, `subtitle`, `tierLabels`, `perPerson`, `extrasLine`, `howToApply`, `validity`, `facts` (label/value pairs), and `terms` (a list).
+
+### `campaign` block (Marketing Manager → Social and Email)
+```json
+"campaign": {
+  "heroSourceRows": [29, 63, 62, 54],
+  "es": {
+    "theme": "…", "keyMessage": "…",
+    "social": { "opening": { "headline": "…", "line": "…" },
+                "heroes": [ { "sourceRow": 29, "headline": "…", "line": "…" } ],
+                "closing": { "line": "…" } },
+    "captionAngle": "…",
+    "email": { "subjectOptions": ["…"], "preheader": "…", "opening": "…", "closing": "…" }
+  },
+  "pt": { "…": "same keys" }
+}
+```
+Social text must never contain João's name or contact, AmaWaterways contact, the promo code, commission or booking steps.

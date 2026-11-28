@@ -129,7 +129,9 @@ const rates = offer.tiers.map((t) => `
   <span class="rprice">${uniform ? '' : `<em>${UI.from}</em> `}<small>USD</small> ${num(uniform ? t.price : minTier(t.key))}</span></div>`).join('');
 
 const notice = copy.notice
-  ? `<section class="notice"><p class="nh">${esc(copy.notice.heading)}</p><p class="nt">${linkEmails(esc(copy.notice.text))}</p></section>`
+  ? (copy.notice.heading
+      ? `<section class="notice"><p class="nh">${esc(copy.notice.heading)}</p><p class="nt">${linkEmails(esc(copy.notice.text))}</p></section>`
+      : `<section class="notice one"><p class="nt">${linkEmails(esc(copy.notice.text))}</p></section>`)
   : '';
 const noticePos = process.env.NOTICE_POS || copy.noticePosition || 'top';
 const html = `<!doctype html><html lang="${lang}"><head><meta charset="utf-8">
@@ -188,6 +190,8 @@ tr{break-inside:avoid}
 .num{text-align:right;font-feature-settings:"tnum" 1;white-space:nowrap}
 .notice{break-inside:avoid;margin-top:5.5mm;padding:3mm 0 3.3mm;border-top:.8pt solid var(--vivace);border-bottom:.8pt solid var(--vivace);display:grid;grid-template-columns:52mm 1fr;gap:8mm;align-items:baseline;color:var(--vivace)}
 .notice .nh{margin:0;font:italic 400 15pt/1.12 Display,Georgia,serif}
+.notice.one{display:block;padding:2.4mm 0 2.6mm}
+.notice.one .nt{font-size:12pt;line-height:1.2;white-space:nowrap;text-align:center}
 .notice .nt{margin:0;font:italic 400 10.6pt/1.42 Display,Georgia,serif}
 .terms{break-inside:avoid;margin-top:4.5mm;padding-top:2.6mm;border-top:.6pt solid var(--bassoon)}
 .terms h2{font-size:13pt;margin-bottom:2mm}

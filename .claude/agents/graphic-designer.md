@@ -26,7 +26,7 @@ The sheet is an editorial rate card in the spirit of the brand sheets, not a das
 - Only GT Alpina and PP Neue Montreal: no Inter, no system fonts, no Arial anywhere, including the footer.
 
 ## The 90-day notice (rate sheet only)
-`copy.json` → `es.notice` (heading and text) is set in Vivace GT Alpina italic, larger than the body, between two thin Vivace rules. No box. `es.noticePosition` is `top` (under the booking strip on page 1) or `end` (after the sailings, before the terms). Preview both with `NOTICE_POS=top|end node scripts/build.mjs …`. The notice never appears in social or email.
+`copy.json` → `es.notice` is set in Vivace GT Alpina italic, larger than the body, between two thin Vivace rules. João wants it as **one short, direct line** (leave `heading` empty); it must fit on one line. No box. `es.noticePosition` is `top` (under the booking strip on page 1) or `end` (after the sailings, before the terms). Preview both with `NOTICE_POS=top|end node scripts/build.mjs …`. The notice never appears in social or email.
 
 ## How you build
 `node latam-special-prices/scripts/build.mjs <YYYY-MM> <lang>` renders the HTML and PDF into `output/YYYY-MM/`. Change the template, not the output. The script shows the prices once as cards when every sailing shares the same tiers, and switches to per-row price columns automatically when they differ. It adds a Notes column only when some sailing has a note.

@@ -15,7 +15,7 @@ The standard is "as good as possible and as versatile as possible". It should re
 - **Never** AmaWaterways contact details: no phone, email, website or booking URL. No "contact AmaWaterways", "llame a AmaWaterways", "reserve con nosotros" or similar.
 - **Never** trade-only information, in images and in captions: no promo code (e.g. BCALAC-2027), no "BCA", no commission, no "FIT/Groups", no booking instructions.
 - Leave the next step neutral, or leave it out: "Consulte a su agente de viajes" / "Consulte com seu agente de viagens" is the most an image may say. Advisors put their own details in their own message.
-- **The official logo goes on every asset**, top left: `template/assets/logo.png` (Vivace) on light grounds and `logo-ivory.png` on dark grounds. It's at least 62px high on a 1080px-wide asset (about 470px wide), so it reads as the logo on a phone, not as a line of text. A missing logo means the delivery is not final.
+- **The official logo goes on every asset**, top left: `template/assets/logo.png` (Vivace) on light grounds; on any coloured or dark background, the official `logo-ivory.png` or `logo-silenzio.png`. Never recolour the logo yourself. It's at least 62px high on a 1080px-wide asset (about 470px wide), so it reads as the logo on a phone, not as a line of text. A missing logo means the delivery is not final.
 - Every price shown comes from `sailings.json`, with its basis next to it: "por persona", plus a short line on taxes and gratuities, or "Tarifa por persona en ocupación doble, más impuestos y propinas. Sujeta a disponibilidad."
 
 ## Captions (for João's own Instagram)

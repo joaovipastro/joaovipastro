@@ -54,5 +54,6 @@ Source: "Colour Palette Overview" (`ama_brand_colors_2025 September`), supplied 
 # Logo (official)
 - **Combination logo, horizontal, Vivace** (`AMA_COMBOHORIZONTAL_VIVACE.png`, 2048×272, transparent). João supplied it on 2026-11-28. Saved as `latam-special-prices/template/assets/logo.png`, git-ignored like the fonts.
 - **Rate sheet PDF:** top left in the header, and small at the bottom right of every page (João's placement).
-- **Social:** Vivace on light (Ivory) cards. On dark grounds (Riverbed, Baroque) the build uses `logo-ivory.png`: the same artwork recoloured in Ivory #E8E6D8, made by us. If AmaWaterways has an official reversed (white/ivory) logo, it replaces this.
+- **Official versions** (all horizontal combination, 2048×272, transparent): Vivace (`logo.png`), **Ivory** (`logo-ivory.png`) and **Silenzio** (`logo-silenzio.png`). João supplied all three on 2026-11-28. João's rule: Ivory or Silenzio logos may be used on any coloured background.
+- **Social:** Vivace on light Ivory cards. On dark grounds (Riverbed, Baroque) the build uses the official Ivory logo, which matches the Ivory headlines. Silenzio is the alternative when a design calls for a cooler white.
 - **Email:** still a typed wordmark. Email clients need the logo hosted at a public URL; once there is one, the email uses it.

@@ -128,6 +128,10 @@ const rates = offer.tiers.map((t) => `
   <div class="rate"><span class="rname">${esc(copy.tierLabels[t.key])}</span><span class="leader"></span>
   <span class="rprice">${uniform ? '' : `<em>${UI.from}</em> `}<small>USD</small> ${num(uniform ? t.price : minTier(t.key))}</span></div>`).join('');
 
+const notice = copy.notice
+  ? `<section class="notice"><p class="nh">${esc(copy.notice.heading)}</p><p class="nt">${linkEmails(esc(copy.notice.text))}</p></section>`
+  : '';
+const noticePos = process.env.NOTICE_POS || copy.noticePosition || 'top';
 const html = `<!doctype html><html lang="${lang}"><head><meta charset="utf-8">
 <title>${esc(copy.title)} · ${esc(offer.code)}</title>
 <style>
@@ -142,12 +146,12 @@ html,body{margin:0;color:var(--bassoon);font:400 7.6pt/1.3 Body,Helvetica,sans-s
 .wordmark{font:400 15pt/1 Display,Georgia,serif;color:var(--vivace);letter-spacing:-.01em}
 .logo{height:7.2mm;width:auto;display:block}
 .top .meta{font-size:7.2pt;color:var(--soft)}
-.hero{display:grid;grid-template-columns:1.3fr 1fr;gap:12mm;margin:9mm 0 0;align-items:end}
+.hero{display:grid;grid-template-columns:1.3fr 1fr;gap:12mm;margin:7mm 0 0;align-items:end}
 .kicker{font:italic 400 10.5pt Display,Georgia,serif;color:var(--vivace);margin:0 0 2.5mm}
-h1{font:400 31pt/1.03 Display,Georgia,serif;letter-spacing:-.015em;margin:0}
+h1{font:400 29pt/1.03 Display,Georgia,serif;letter-spacing:-.015em;margin:0}
 .lead{font-size:8.6pt;line-height:1.5;color:var(--soft);margin:4.5mm 0 0;max-width:88mm}
 .rates-h{font:italic 400 9.5pt Display,Georgia,serif;color:var(--soft);margin:0 0 1.5mm}
-.rate{display:flex;align-items:baseline;gap:2mm;padding:2.3mm 0;border-top:.5pt solid var(--hair)}
+.rate{display:flex;align-items:baseline;gap:2mm;padding:2mm 0;border-top:.5pt solid var(--hair)}
 .rate:first-of-type{border-top:.6pt solid var(--bassoon)}
 .rname{font:400 13pt/1 Display,Georgia,serif}
 .leader{flex:1;border-bottom:.6pt dotted var(--allegretto);transform:translateY(-1mm)}
@@ -155,18 +159,18 @@ h1{font:400 31pt/1.03 Display,Georgia,serif;letter-spacing:-.015em;margin:0}
 .rprice small{font:400 7pt Body,sans-serif;color:var(--soft);margin-right:.6mm}
 .rprice em{font:italic 300 9pt Display,serif;color:var(--soft)}
 .extras{font-size:7.1pt;color:var(--soft);margin:2mm 0 0;padding-top:2mm;border-top:.5pt solid var(--hair)}
-.book{display:grid;grid-template-columns:42mm 1fr 1fr;gap:9mm;margin-top:8mm;padding-top:3.4mm;border-top:.6pt solid var(--bassoon)}
+.book{display:grid;grid-template-columns:42mm 1fr 1fr;gap:9mm;margin-top:6.5mm;padding-top:3.4mm;border-top:.6pt solid var(--bassoon)}
 .label{display:block;font:italic 400 9pt Display,Georgia,serif;color:var(--soft);margin-bottom:1.2mm}
 .code{font:400 16pt/1 Display,Georgia,serif;color:var(--vivace);letter-spacing:.01em}
 .book p{margin:0;font-size:7.8pt;line-height:1.45}
 .book .upd{margin-top:1.6mm;color:var(--soft);font-size:7pt}
-.sec{display:flex;justify-content:space-between;align-items:baseline;margin:9mm 0 0;padding-bottom:2mm}
+.sec{display:flex;justify-content:space-between;align-items:baseline;margin:7mm 0 0;padding-bottom:2mm}
 h2{font:400 19pt/1 Display,Georgia,serif;margin:0;letter-spacing:-.01em}
 .sec .sum{font-size:7.4pt;color:var(--soft)}
 table{width:100%;border-collapse:collapse;table-layout:fixed}
 thead th{font:400 6.9pt Body,sans-serif;color:var(--soft);text-align:left;padding:0 1.8mm 1.4mm 0;border-bottom:.6pt solid var(--bassoon)}
-td{padding:.62mm 1.8mm .62mm 0;border-top:.4pt solid var(--hair);vertical-align:baseline}
-tr.first td{border-top:.6pt solid var(--bassoon);padding-top:1.3mm}
+td{padding:.5mm 1.8mm .5mm 0;border-top:.4pt solid var(--hair);vertical-align:baseline}
+tr.first td{border-top:.6pt solid var(--bassoon);padding-top:1.1mm}
 tbody tr:first-child.first td{border-top:0}
 td.month{border-top:0!important;vertical-align:top;padding-top:1.4mm}
 tr.first td.month{border-top:.6pt solid var(--bassoon)!important}
@@ -182,8 +186,11 @@ tr{break-inside:avoid}
 .route{color:var(--soft)}
 .note{font:italic 400 8pt Display,Georgia,serif;color:var(--vivace);white-space:nowrap}
 .num{text-align:right;font-feature-settings:"tnum" 1;white-space:nowrap}
-.terms{break-inside:avoid;margin-top:6mm;padding-top:3mm;border-top:.6pt solid var(--bassoon)}
-.terms h2{font-size:13pt;margin-bottom:2.6mm}
+.notice{break-inside:avoid;margin-top:5.5mm;padding:3mm 0 3.3mm;border-top:.8pt solid var(--vivace);border-bottom:.8pt solid var(--vivace);display:grid;grid-template-columns:52mm 1fr;gap:8mm;align-items:baseline;color:var(--vivace)}
+.notice .nh{margin:0;font:italic 400 15pt/1.12 Display,Georgia,serif}
+.notice .nt{margin:0;font:italic 400 10.6pt/1.42 Display,Georgia,serif}
+.terms{break-inside:avoid;margin-top:4.5mm;padding-top:2.6mm;border-top:.6pt solid var(--bassoon)}
+.terms h2{font-size:13pt;margin-bottom:2mm}
 .tcols{display:grid;grid-template-columns:1fr 1.35fr;gap:9mm;font-size:7.1pt;line-height:1.38}
 .facts{display:grid;grid-template-columns:24mm 1fr;gap:.8mm 3mm;margin:0}
 .facts dt{font:italic 400 8pt Display,Georgia,serif;color:var(--soft)}
@@ -214,6 +221,7 @@ tr{break-inside:avoid}
     <p class="upd">${UI.updated} ${longDate(data.updated)}${data.updatedBy ? ` · ${esc(data.updatedBy)}` : ''}</p></div>
 </section>
 
+${noticePos === 'top' ? notice : ''}
 <div class="sec"><h2>${UI.sailingsTitle}</h2><span class="sum">${summary}</span></div>
 <table>
   <colgroup>${cols.map(([, w]) => `<col style="width:${w}mm">`).join('')}</colgroup>
@@ -221,6 +229,7 @@ tr{break-inside:avoid}
   <tbody>${groups.map((g) => g.rows.map((s, i) => `<tr${i === 0 ? ' class="first"' : ''}>${cols.map(([k]) => cell(k, s, i, g)).join('')}</tr>`).join('')).join('')}</tbody>
 </table>
 
+${noticePos === 'end' ? notice : ''}
 <section class="terms">
   <h2>${UI.terms}</h2>
   <div class="tcols">
@@ -232,7 +241,7 @@ tr{break-inside:avoid}
 
 const outDir = join(ROOT, 'output', month);
 mkdirSync(outDir, { recursive: true });
-const base = `AmaWaterways-Tarifa-Promocional-LATAM-${offer.code}-${data.updated}-${lang.toUpperCase()}`;
+const base = `AmaWaterways-Tarifa-Promocional-LATAM-${offer.code}-${data.updated}-${lang.toUpperCase()}${process.env.NOTICE_POS ? '-variant-' + process.env.NOTICE_POS : ''}`;
 writeFileSync(join(outDir, `${base}.html`), html);
 const browser = await chromium.launch();
 const page = await browser.newPage();

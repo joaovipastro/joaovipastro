@@ -1,0 +1,178 @@
+{
+  "es": {
+    "monthsShort": ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"],
+    "months": ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"],
+    "money": { "prefix": "USD ", "locale": "en-US" },
+    "span": "{from} a {to} de {year}",
+    "title": "Europa en {year} · Tarifa fija LATAM",
+    "footer": "{span} · Tarifa fija LATAM",
+    "sailing": ["salida", "salidas"],
+    "itinerary": ["itinerario", "itinerarios"],
+    "nights": "{n} noches",
+    "sevenNightsOnboard": "Siete noches a bordo",
+    "riverCruises": "Cruceros fluviales",
+    "variousLengths": "varias duraciones",
+    "mapAria": "Mapa",
+    "routeMapAlt": "Mapa del itinerario {name}",
+    "routeMapPendingAlt": "Mapa del itinerario {name} (pendiente)",
+    "cover": {
+      "eyebrow": "Tarifa fija LATAM · {n} salidas",
+      "headline": "Europa,<br>río por río,<br>en {year}.",
+      "lead": "{onboard}, de {span}. Una sola tarifa en la mejor categoría disponible.",
+      "notes": "Presentación para agencias. Todas las cifras provienen de la hoja de tarifas del mes."
+    },
+    "offer": {
+      "body": "{n} salidas de {length}, de {span}. Cada reserva se asigna en la mejor categoría disponible al momento de reservar.",
+      "ratesLabel": "Tarifa por persona en ocupación doble",
+      "small": "Más impuestos ({taxes}) y propinas ({gratuities}) por persona en {year}. Sin fecha límite de reserva; sujeta a disponibilidad.",
+      "notes": "La misma tarifa para todas las salidas de la lista. La categoría se asigna al reservar: cuanto antes, mejores opciones."
+    },
+    "basis": "Por persona en ocupación doble. Más impuestos ({taxes}) y propinas ({gratuities}) por persona en {year}.",
+    "table": { "dates": "Fechas", "ship": "Barco", "itinerary": "Itinerario", "route": "Ruta" },
+    "map": {
+      "eyebrow": "El mapa",
+      "headline": "Siete regiones, un mismo precio.",
+      "notes": "Las rutas están trazadas sobre los ríos; el mapa es ilustrativo."
+    },
+    "calendar": {
+      "eyebrow": "El calendario",
+      "headline": "Salidas mes a mes, de {from} a {to}.",
+      "legend": "Semana Santa: {n} salidas"
+    },
+    "regionsNotes": "Barcos: {ships}.",
+    "semanaSanta": {
+      "eyebrow": "Semana Santa {year}",
+      "headline": "{n} salidas para la semana más pedida del año.",
+      "notes": "Las fechas de mayor demanda en Latinoamérica. Conviene reservar primero."
+    },
+    "july": {
+      "eyebrow": "Vacaciones de mitad de año",
+      "headline": "{n} salidas en julio.",
+      "body": "Para las vacaciones de invierno en el Cono Sur y las de mitad de año en toda la región."
+    },
+    "ninety": { "eyebrow": "Salidas en los próximos 90 días" },
+    "book": {
+      "eyebrow": "Cómo reservar",
+      "headline": "Dos pasos.",
+      "step1": "Haga la reserva a través del sistema, como de costumbre.",
+      "step2": "Una vez creada, escriba a <b>latamreservas@amawaterways.com</b> para solicitar el ajuste de tarifa, con el código indicado en la hoja de tarifas."
+    },
+    "terms": { "eyebrow": "Términos y condiciones" },
+    "closing": {
+      "headline": "Europa,<br>río por río.",
+      "lead": "{n} salidas · {span} · desde {price} por persona en ocupación doble."
+    },
+    "sections": {
+      "s1": "La oferta, el mapa y el calendario.",
+      "s2": "Las regiones y sus itinerarios, cada uno con su mapa y sus salidas.",
+      "s3": "Fechas clave, cómo reservar y condiciones."
+    },
+    "semanaSantaPattern": "semana santa",
+    "regions": {
+      "danube": { "title": "Danubio", "tag": "Danubio", "lead": "De Baviera a Hungría: Passau, Linz, el valle del Wachau, Viena, Bratislava y Budapest. El río con más salidas de esta tarifa." },
+      "rhine": { "title": "Rin y Países Bajos", "tag": "Rin", "lead": "Entre Basilea y Ámsterdam: Estrasburgo, el valle del Rin y sus castillos, Colonia y los canales de Holanda y Bélgica." },
+      "mainmoselle": { "title": "Main y Mosela", "tag": "Main y Mosela", "lead": "Ciudades medievales de Franconia, como Wurzburgo y Bamberg, y los viñedos del Mosela hasta Luxemburgo." },
+      "seine": { "title": "Sena", "tag": "Sena", "lead": "París y Normandía: Giverny, Ruan y la costa normanda, siguiendo el Sena hasta Le Havre." },
+      "rhone": { "title": "Provenza y Borgoña", "tag": "Provenza y Borgoña", "lead": "Del Ródano al Saona: Arlés, Aviñón, Lyon y los viñedos de Borgoña." },
+      "bordeaux": { "title": "Burdeos", "tag": "Burdeos", "lead": "Siete noches entre los grandes viñedos de Burdeos, por el Garona, el Dordoña y la Gironda." },
+      "douro": { "title": "Duero", "tag": "Duero", "lead": "El valle del Duero entre España y Portugal, de Vega Terrón a Oporto, entre viñedos en terrazas." }
+    },
+    "places": {
+      "Nuremberg": "Núremberg", "Vilshofen": "Vilshofen", "Passau": "Passau", "Linz": "Linz", "Vienna": "Viena", "Bratislava": "Bratislava",
+      "Budapest": "Budapest", "Belgrade": "Belgrado", "Giurgiu": "Giurgiu", "Basel": "Basilea", "Strasbourg": "Estrasburgo", "Mainz": "Maguncia",
+      "Koblenz": "Coblenza", "Cologne": "Colonia", "Amsterdam": "Ámsterdam", "Antwerp": "Amberes", "Ghent": "Gante", "Rotterdam": "Róterdam",
+      "Wurzburg": "Wurzburgo", "Bamberg": "Bamberg", "Trier": "Tréveris", "Luxembourg": "Luxemburgo", "Paris": "París", "Vernon": "Vernon (Giverny)",
+      "Rouen": "Ruan", "LeHavre": "Le Havre", "Arles": "Arlés", "Avignon": "Aviñón", "Lyon": "Lyon", "SJdL": "Saint-Jean-de-Losne",
+      "Bordeaux": "Burdeos", "Pauillac": "Pauillac", "Blaye": "Blaye", "Libourne": "Libourne", "Cadillac": "Cadillac",
+      "Porto": "Oporto", "Regua": "Peso da Régua", "Pinhao": "Pinhão", "VegaTerron": "Vega Terrón", "Melk": "Melk", "Frankfurt": "Fráncfort", "Cochem": "Cochem"
+    }
+  },
+  "pt": {
+    "monthsShort": ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"],
+    "months": ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"],
+    "money": { "prefix": "US$ ", "locale": "pt-BR" },
+    "span": "{from} a {to} de {year}",
+    "title": "Europa em {year} · Tarifa fixa LATAM",
+    "footer": "{span} · Tarifa fixa LATAM",
+    "sailing": ["saída", "saídas"],
+    "itinerary": ["roteiro", "roteiros"],
+    "nights": "{n} noites",
+    "sevenNightsOnboard": "Sete noites a bordo",
+    "riverCruises": "Cruzeiros fluviais",
+    "variousLengths": "durações variadas",
+    "mapAria": "Mapa",
+    "routeMapAlt": "Mapa do roteiro {name}",
+    "routeMapPendingAlt": "Mapa do roteiro {name} (pendente)",
+    "cover": {
+      "eyebrow": "Tarifa fixa LATAM · {n} saídas",
+      "headline": "A Europa,<br>rio a rio,<br>em {year}.",
+      "lead": "{onboard}, de {span}. Uma única tarifa na melhor categoria disponível.",
+      "notes": "Apresentação para agências. Todos os valores vêm da tabela de tarifas do mês."
+    },
+    "offer": {
+      "body": "{n} saídas de {length}, de {span}. Cada reserva é confirmada na melhor categoria disponível no momento em que é feita.",
+      "ratesLabel": "Tarifa por pessoa em ocupação dupla",
+      "small": "Mais taxas ({taxes}) e gorjetas ({gratuities}) por pessoa em {year}. Sem prazo para reservar; sujeita a disponibilidade.",
+      "notes": "A mesma tarifa para todas as saídas da lista. A categoria é definida na reserva: quanto antes, melhores as opções."
+    },
+    "basis": "Por pessoa em ocupação dupla. Mais taxas ({taxes}) e gorjetas ({gratuities}) por pessoa em {year}.",
+    "table": { "dates": "Datas", "ship": "Navio", "itinerary": "Roteiro", "route": "Trajeto" },
+    "map": {
+      "eyebrow": "O mapa",
+      "headline": "Sete regiões, um só preço.",
+      "notes": "Os trajetos seguem os rios; o mapa é ilustrativo."
+    },
+    "calendar": {
+      "eyebrow": "O calendário",
+      "headline": "Saídas mês a mês, de {from} a {to}.",
+      "legend": "Semana Santa: {n} saídas"
+    },
+    "regionsNotes": "Navios: {ships}.",
+    "semanaSanta": {
+      "eyebrow": "Semana Santa {year}",
+      "headline": "{n} saídas para a semana mais procurada do ano.",
+      "notes": "As datas de maior demanda na América Latina. Vale reservar primeiro."
+    },
+    "july": {
+      "eyebrow": "Férias de meio de ano",
+      "headline": "{n} saídas em julho.",
+      "body": "Para as férias de inverno no Cone Sul e as férias de meio de ano em toda a região."
+    },
+    "ninety": { "eyebrow": "Saídas nos próximos 90 dias" },
+    "book": {
+      "eyebrow": "Como reservar",
+      "headline": "Dois passos.",
+      "step1": "Faça a reserva pelo sistema, como de costume.",
+      "step2": "Depois de criada, escreva para <b>latamreservas@amawaterways.com</b> pedindo o ajuste de tarifa, com o código indicado na tabela de tarifas."
+    },
+    "terms": { "eyebrow": "Termos e condições" },
+    "closing": {
+      "headline": "A Europa,<br>rio a rio.",
+      "lead": "{n} saídas · {span} · a partir de {price} por pessoa em ocupação dupla."
+    },
+    "sections": {
+      "s1": "A oferta, o mapa e o calendário.",
+      "s2": "As regiões e seus roteiros, cada um com seu mapa e suas saídas.",
+      "s3": "Datas-chave, como reservar e condições."
+    },
+    "semanaSantaPattern": "semana santa",
+    "regions": {
+      "danube": { "title": "Danúbio", "tag": "Danúbio", "lead": "Da Baviera à Hungria: Passau, Linz, o vale do Wachau, Viena, Bratislava e Budapeste. O rio com mais saídas desta tarifa." },
+      "rhine": { "title": "Reno e Países Baixos", "tag": "Reno", "lead": "Entre Basileia e Amsterdã: Estrasburgo, o vale do Reno e seus castelos, Colônia e os canais da Holanda e da Bélgica." },
+      "mainmoselle": { "title": "Meno e Mosela", "tag": "Meno e Mosela", "lead": "Cidades medievais da Francônia, como Würzburg e Bamberg, e os vinhedos do Mosela até Luxemburgo." },
+      "seine": { "title": "Sena", "tag": "Sena", "lead": "Paris e Normandia: Giverny, Rouen e a costa normanda, seguindo o Sena até Le Havre." },
+      "rhone": { "title": "Provença e Borgonha", "tag": "Provença e Borgonha", "lead": "Do Ródano ao Saône: Arles, Avignon, Lyon e os vinhedos da Borgonha." },
+      "bordeaux": { "title": "Bordeaux", "tag": "Bordeaux", "lead": "Sete noites entre os grandes vinhedos de Bordeaux, pelo Garonne, o Dordogne e o Gironde." },
+      "douro": { "title": "Douro", "tag": "Douro", "lead": "O vale do Douro entre Espanha e Portugal, de Vega Terrón ao Porto, entre vinhedos em socalcos." }
+    },
+    "places": {
+      "Nuremberg": "Nuremberg", "Vilshofen": "Vilshofen", "Passau": "Passau", "Linz": "Linz", "Vienna": "Viena", "Bratislava": "Bratislava",
+      "Budapest": "Budapeste", "Belgrade": "Belgrado", "Giurgiu": "Giurgiu", "Basel": "Basileia", "Strasbourg": "Estrasburgo", "Mainz": "Mainz",
+      "Koblenz": "Koblenz", "Cologne": "Colônia", "Amsterdam": "Amsterdã", "Antwerp": "Antuérpia", "Ghent": "Gante", "Rotterdam": "Roterdã",
+      "Wurzburg": "Würzburg", "Bamberg": "Bamberg", "Trier": "Trier", "Luxembourg": "Luxemburgo", "Paris": "Paris", "Vernon": "Vernon (Giverny)",
+      "Rouen": "Rouen", "LeHavre": "Le Havre", "Arles": "Arles", "Avignon": "Avignon", "Lyon": "Lyon", "SJdL": "Saint-Jean-de-Losne",
+      "Bordeaux": "Bordeaux", "Pauillac": "Pauillac", "Blaye": "Blaye", "Libourne": "Libourne", "Cadillac": "Cadillac",
+      "Porto": "Porto", "Regua": "Peso da Régua", "Pinhao": "Pinhão", "VegaTerron": "Vega Terrón", "Melk": "Melk", "Frankfurt": "Frankfurt", "Cochem": "Cochem"
+    }
+  }
+}

@@ -1,11 +1,23 @@
 {
-  "title": "Europa en 2027 · Tarifa fija LATAM",
-  "deckUrl": "https://claude.ai/artifact/6s79z41RB33cXSgQRTPeip",
-  "logo": "/_blob/2ac9f4abf91e51d3cf504fc35403c323",
-  "logoIvory": "/_blob/c5704c0278ad555f381e05acca144c00",
-  "faces": {
-    "gt-alpina": { "family": "GT Alpina", "src": "/_blob/a20d1490bc1de037804a7013a29fa383" },
-    "gt-alpina-italic": { "family": "GT Alpina Italic", "src": "/_blob/222542037913f1adf648d2be1ed4a2b7" },
-    "pp-neue-montreal": { "family": "PP Neue Montreal", "src": "/_blob/8016ac81d303babbff6b13159f29269c" }
-  }
+  "es": {
+    "title": "Europa en 2027 · Tarifa fija LATAM",
+    "deckUrl": "https://claude.ai/artifact/6s79z41RB33cXSgQRTPeip",
+    "logo": "/_blob/2ac9f4abf91e51d3cf504fc35403c323",
+    "logoIvory": "/_blob/c5704c0278ad555f381e05acca144c00",
+    "faces": {
+      "gt-alpina": {
+        "family": "GT Alpina",
+        "src": "/_blob/a20d1490bc1de037804a7013a29fa383"
+      },
+      "gt-alpina-italic": {
+        "family": "GT Alpina Italic",
+        "src": "/_blob/222542037913f1adf648d2be1ed4a2b7"
+      },
+      "pp-neue-montreal": {
+        "family": "PP Neue Montreal",
+        "src": "/_blob/8016ac81d303babbff6b13159f29269c"
+      }
+    }
+  },
+  "pt": null
 }

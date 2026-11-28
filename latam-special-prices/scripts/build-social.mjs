@@ -141,7 +141,7 @@ body{font-family:'PP Neue Montreal';-webkit-font-smoothing:antialiased;font-feat
 .alp{font-family:'GT Alpina';font-weight:400}
 .it{font-family:'GT Alpina';font-style:italic;font-weight:400}
 .wordmark{font-family:'GT Alpina';font-weight:400;font-size:34px;letter-spacing:-0.005em;line-height:1}
-.logo{height:40px;width:auto;display:block}
+.logo{height:62px;width:auto;display:block}
 .top{display:flex;justify-content:space-between;align-items:baseline}
 .kicker{font-family:'GT Alpina';font-style:italic;font-size:30px;line-height:1}
 h1{font-family:'GT Alpina';font-weight:400;letter-spacing:-0.018em;text-wrap:balance}

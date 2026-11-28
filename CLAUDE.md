@@ -24,7 +24,7 @@ Steps 3a–3c run in parallel. If step 4 finds a mismatch, it goes back to the o
 - Close with a short summary: how many sailings, the hero sailings and why, anything dropped by validation, and the open questions.
 
 ## Brand
-**Official AmaWaterways palette only: `brand/amawaterways-palette.md`** (Vivace `#B34F3D`, Ivory `#E8E6D8`, Bassoon `#231A11`, Allegretto `#A48E7E`, Silenzio `#F5F5F5`, plus the rest of the primary and secondary palettes). Never invent colours outside it. Cormorant Garamond for display, Inter for text, both embedded from `latam-special-prices/template/fonts/`. If official AmaWaterways logo or font files are provided, they replace these. See `template/README.md`.
+**Official AmaWaterways palette only: `brand/amawaterways-brand.md`** (Vivace `#B34F3D`, Ivory `#E8E6D8`, Bassoon `#231A11`, Allegretto `#A48E7E`, Silenzio `#F5F5F5`, plus the rest of the primary and secondary palettes). Never invent colours outside it. Headlines are set in **GT Alpina** (official, licensed: kept in git-ignored `template/fonts/licensed/`, never committed or published). Body text is Inter until the official body font arrives. If the build prints the GT Alpina warning, ask João to upload the fonts again before delivering anything.
 
 ## Languages
 The trade sheet is published in Spanish. Portuguese and English are available in the build (`es|pt|en`) when João asks for them.

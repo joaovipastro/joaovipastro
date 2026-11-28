@@ -5,3 +5,6 @@ data/raw/
 # Real monthly data and outputs stay out of this public repo until João decides where they live
 data/20*/
 output/20*/
+
+# Licensed brand fonts (GT Alpina, Grilli Type): embedded in PDFs, never redistributed
+template/fonts/licensed/

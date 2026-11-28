@@ -42,6 +42,17 @@ const ymd = (iso) => iso.split('-').map(Number);
 const shortDate = (iso) => { const [y, m, d] = ymd(iso); return `${String(d).padStart(2, '0')} ${UI.mon[m - 1]} ${String(y).slice(2)}`; };
 const fullDate = (iso) => { const [y, m, d] = ymd(iso); return `${d} ${UI.mon[m - 1]} ${y}`; };
 const font = (f) => readFileSync(join(ROOT, 'template', 'fonts', f)).toString('base64');
+// Headline face: official GT Alpina (licensed, git-ignored) when present; otherwise Cormorant, with a warning.
+const LIC = join(ROOT, 'template', 'fonts', 'licensed');
+const hasAlpina = existsSync(join(LIC, 'GT-Alpina-Standard-Regular.otf'));
+if (!hasAlpina) console.warn('WARNING: GT Alpina not found in template/fonts/licensed/ — using Cormorant fallback. Not brand-final.');
+const otf = (f) => readFileSync(join(LIC, f)).toString('base64');
+const displayFaces = hasAlpina
+  ? [['GT-Alpina-Standard-Regular.otf', 400, 'normal'], ['GT-Alpina-Standard-Medium.otf', 500, 'normal'],
+     ['GT-Alpina-Standard-Regular-Italic.otf', 400, 'italic'], ['GT-Alpina-Standard-Light-Italic.otf', 300, 'italic']]
+      .map(([f, w, st]) => `@font-face{font-family:'Display';src:url(data:font/otf;base64,${otf(f)}) format('opentype');font-weight:${w};font-style:${st}}`).join('\n')
+  : `@font-face{font-family:'Display';src:url(data:font/woff2;base64,${font('Cormorant-Garamond.woff2')}) format('woff2');font-weight:300 700}
+@font-face{font-family:'Display';src:url(data:font/woff2;base64,${font('Cormorant-Garamond-Italic.woff2')}) format('woff2');font-weight:300 700;font-style:italic}`;
 const logoPath = join(ROOT, 'template', 'assets', 'logo.svg');
 const logo = existsSync(logoPath)
   ? `<img class="logo" src="data:image/svg+xml;base64,${readFileSync(logoPath).toString('base64')}" alt="AmaWaterways">`
@@ -80,8 +91,7 @@ const row = (s) => `<tr>
 const html = `<!doctype html><html lang="${lang}"><head><meta charset="utf-8">
 <title>${esc(copy.title)} · ${esc(offer.code)}</title>
 <style>
-@font-face{font-family:'Cormorant';src:url(data:font/woff2;base64,${font('Cormorant-Garamond.woff2')}) format('woff2');font-weight:300 700}
-@font-face{font-family:'Cormorant';src:url(data:font/woff2;base64,${font('Cormorant-Garamond-Italic.woff2')}) format('woff2');font-weight:300 700;font-style:italic}
+${displayFaces}
 @font-face{font-family:'Inter';src:url(data:font/woff2;base64,${font('Inter.woff2')}) format('woff2');font-weight:100 900}
 /* Official AmaWaterways palette: brand/amawaterways-palette.md */
 :root{--ink:#231A11;--brand:#B34F3D;--ivory:#E8E6D8;--silenzio:#F5F5F5;--allegretto:#A48E7E;--muted:rgba(35,26,17,.7);--line:#E8E6D8}
@@ -89,15 +99,15 @@ const html = `<!doctype html><html lang="${lang}"><head><meta charset="utf-8">
 *{box-sizing:border-box}
 html,body{margin:0;color:var(--ink);font:400 7.6pt/1.3 Inter,Arial,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 header{display:flex;justify-content:space-between;align-items:flex-end;padding-bottom:4mm;border-bottom:1.2px solid var(--brand)}
-.wordmark{font:italic 500 22pt/1 Cormorant,Georgia,serif;color:var(--brand)}
+.wordmark{font:italic 300 19pt/1 Display,Georgia,serif;color:var(--brand)}
 .logo{height:12mm}
 .titles{text-align:right}
-h1{font:500 21pt/1 Cormorant,Georgia,serif;margin:0}
+h1{font:400 18pt/1 Display,Georgia,serif;margin:0}
 .sub{font:600 7pt Inter;letter-spacing:.2em;text-transform:uppercase;color:var(--brand);margin-top:1.6mm}
 .tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:3mm;margin:5mm 0 2mm}
 .tier{background:var(--ivory);padding:4mm 5mm 3.6mm;border-top:2px solid var(--brand)}
 .tier .k{font:600 6.6pt Inter;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
-.tier .v{font:500 22pt/1.05 Cormorant,Georgia,serif;margin-top:1.5mm}
+.tier .v{font:400 18pt/1.05 Display,Georgia,serif;margin-top:1.5mm}
 .tier .v small{font:400 7pt Inter;color:var(--muted);margin-left:1.5mm}
 .extras{font-size:7pt;color:var(--muted);margin:0 0 4mm}
 .info{display:grid;grid-template-columns:1.15fr 2.1fr 1.7fr 1fr;border:1px solid var(--line);margin-bottom:6mm}
@@ -107,7 +117,7 @@ h1{font:500 21pt/1 Cormorant,Georgia,serif;margin:0}
 .info .code{white-space:nowrap;font:600 10pt Inter;letter-spacing:.04em;color:var(--brand)}
 tr.mh td{border-bottom:0;padding:2.8mm 1.6mm .7mm}
 tr.mh{break-after:avoid}
-h2{font:500 12.5pt/1 Cormorant,Georgia,serif;margin:0;display:flex;align-items:baseline;gap:2.5mm;break-after:avoid}
+h2{font:400 11pt/1 Display,Georgia,serif;margin:0;display:flex;align-items:baseline;gap:2.5mm;break-after:avoid}
 h2 small{font:600 6pt Inter;letter-spacing:.16em;text-transform:uppercase;color:var(--brand)}
 h2::after{content:"";flex:1;height:1px;background:var(--line);transform:translateY(-1mm)}
 table{width:100%;border-collapse:collapse;table-layout:fixed}
@@ -122,7 +132,7 @@ tr{break-inside:avoid}
 .tag{white-space:nowrap;display:inline-block;font:600 5.6pt Inter;letter-spacing:.08em;text-transform:uppercase;color:var(--brand);background:var(--ivory);padding:.3mm 1.4mm;border-radius:1mm;vertical-align:.2mm}
 .price{font-weight:600;white-space:nowrap}
 .terms{font-size:7pt;break-inside:avoid;margin-top:4mm;padding-top:3mm;border-top:1.2px solid var(--brand);display:grid;grid-template-columns:1fr 1.25fr;gap:2.5mm 8mm}
-.terms h3{grid-column:1/-1;font:500 13pt Cormorant,Georgia,serif;margin:0}
+.terms h3{grid-column:1/-1;font:400 11.5pt Display,Georgia,serif;margin:0}
 dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:1mm 3mm}
 dt{font:600 6.2pt Inter;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding-top:.3mm}
 dd{margin:0}
@@ -164,4 +174,4 @@ await page.pdf({
     <span>${UI.page} <span class="pageNumber"></span> ${UI.of} <span class="totalPages"></span></span></div>`,
 });
 await browser.close();
-console.log(`Built output/${month}/${base}.{html,pdf} — ${sailings.length} sailings, ${uniform ? 'uniform tiers' : 'per-row prices'}`);
+console.log(`Built output/${month}/${base}.{html,pdf} — ${sailings.length} sailings, ${uniform ? 'uniform tiers' : 'per-row prices'}, headline font: ${hasAlpina ? 'GT Alpina' : 'Cormorant (fallback)'}`);

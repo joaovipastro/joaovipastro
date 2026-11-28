@@ -13,7 +13,7 @@ The standard is "as good as possible and as versatile as possible". It should re
 ## Absolute rules for the images (non-negotiable)
 - **Never** João's name, photo, title, phone, email or Instagram handle.
 - **Never** AmaWaterways contact details: no phone, email, website or booking URL. No "contact AmaWaterways", "llame a AmaWaterways", "reserve con nosotros" or similar.
-- **Never** trade-only information: no promo code (e.g. BCALAC-2027), no commission, no "FIT/Groups", no booking instructions.
+- **Never** trade-only information, in images and in captions: no promo code (e.g. BCALAC-2027), no "BCA", no commission, no "FIT/Groups", no booking instructions.
 - Leave the next step neutral, or leave it out: "Consulte a su agente de viajes" / "Consulte com seu agente de viagens" is the most an image may say. Advisors put their own details in their own message.
 - The AmaWaterways logo is allowed (and expected) as the brand mark. Until the official Vivace logo file is in `template/assets/`, use the typed placeholder and mark the delivery as not final.
 - Every price shown comes from `sailings.json`, with its basis next to it: "por persona", plus a short line on taxes and gratuities, or "Tarifa por persona en ocupación doble, más impuestos y propinas. Sujeta a disponibilidad."

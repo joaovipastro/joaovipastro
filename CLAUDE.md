@@ -18,6 +18,9 @@ Once a month João uploads the Excel with that month's special prices. Claude ow
 
 Steps 3a–3c run in parallel. If step 4 finds a mismatch, it goes back to the owner of that asset, and nothing is delivered until it's clean.
 
+## The promo code rule
+The promo code (e.g. BCALAC-2027) and other trade jargon such as "BCA" appear **only in the PDF rate sheet**. Never in emails, social images or captions, in any language. João's rule, 28 Nov 2026.
+
 ## Delivery
 - Publish the PDF preview and the email as private Artifacts so João can check them on his phone or his MacBook. Send the PDF files themselves too.
 - Commit to the session branch and push.

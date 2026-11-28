@@ -96,13 +96,23 @@ const L = {
     of: 'de',
     money: (v) => 'US$ ' + v.toLocaleString('de-DE'),
   },
+  en: {
+    months: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
+    mon: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+    from: 'From', perPerson: 'per person', ship: 'On board', dates: 'Dates', nights: (n) => `${n} nights`,
+    small: 'Double occupancy. Plus taxes and gratuities. Subject to availability.',
+    sailings: (n, nights) => `${n} ${nights}-night sailings`,
+    agent: 'Ask your travel advisor.',
+    of: '',
+    money: (v) => 'USD ' + v.toLocaleString('en-US'),
+  },
 }[lang];
 
 const d = (iso) => { const [y, m, dd] = iso.split('-').map(Number); return { y, m: m - 1, d: dd }; };
 function dateRange(a, b, short = false) {
   const A = d(a), B = d(b);
   const M = short ? L.mon : L.months;
-  const sep = short ? ' ' : ` ${L.of} `;
+  const sep = short || !L.of ? ' ' : ` ${L.of} `;
   if (A.y === B.y && A.m === B.m) return `${A.d} – ${B.d}${sep}${M[A.m]}${short ? ' ' : sep}${A.y}`;
   return `${A.d}${sep}${M[A.m]} – ${B.d}${sep}${M[B.m]}${short ? ' ' : sep}${B.y}`;
 }
@@ -216,7 +226,9 @@ function closingCard() {
   const t = themeOf('ivory');
   const [first, second] = camp.closing.line.split(/(?<=\.)\s+/);
   const ex = data.offer.extras;
-  const extras = lang === 'es'
+  const extras = lang === 'en'
+    ? `Fares per person in double occupancy, in the best category available at the time of booking. Plus taxes (${L.money(ex.taxes)}) and gratuities (${L.money(ex.gratuities)}) per person in ${ex.year}. Subject to availability.`
+    : lang === 'es'
     ? `Tarifas por persona en ocupación doble, en la mejor categoría disponible al reservar. Más impuestos (${L.money(ex.taxes)}) y propinas (${L.money(ex.gratuities)}) por persona en ${ex.year}. Sujeto a disponibilidad.`
     : `Tarifas por pessoa em ocupação dupla, na melhor categoria disponível no momento da reserva. Mais taxas (${L.money(ex.taxes)}) e gorjetas (${L.money(ex.gratuities)}) por pessoa em ${ex.year}. Sujeito a disponibilidade.`;
   return `<div class="card" style="background:${t.bg};color:${t.fg};padding:${PAD}px ${PAD}px ${PAD - 8}px">
@@ -261,7 +273,7 @@ function story() {
 function square() {
   const t = themeOf('ivory');
   const first = d(sailings[0].departure), last = d(sailings[sailings.length - 1].departure);
-  const span = lang === 'es' ? `de ${L.months[first.m]} a ${L.months[last.m]} de ${last.y}` : `de ${L.months[first.m]} a ${L.months[last.m]} de ${last.y}`;
+  const span = lang === 'en' ? `${L.months[first.m]} to ${L.months[last.m]} ${last.y}` : lang === 'es' ? `de ${L.months[first.m]} a ${L.months[last.m]} de ${last.y}` : `de ${L.months[first.m]} a ${L.months[last.m]} de ${last.y}`;
   return `<div class="card" style="background:${t.bg};color:${t.fg};padding:88px ${PAD}px 80px">
   <div class="top">${logo(t.fg)}<span class="kicker" style="color:${t.accent}">${copy[lang].kicker}</span></div>
   <h1 style="margin-top:96px;font-size:100px;line-height:1.0;max-width:860px">${nb(copy[lang].headline)}</h1>

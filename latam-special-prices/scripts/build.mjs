@@ -119,7 +119,7 @@ const cell = (k, s, i, g) => {
     case 'itin': return `<td class="itin">${esc(s.itinerary)}</td>`;
     case 'route': return `<td class="route">${esc(s.embark)} – ${esc(s.disembark)}</td>`;
     case 'nights': return `<td class="num">${s.nights}</td>`;
-    case 'note': return `<td class="note">${esc(s.notes)}</td>`;
+    case 'note': return `<td class="note">${esc(lang === 'en' && s.notes === 'Semana Santa' ? 'Holy Week' : s.notes)}</td>`;
     default: return `<td class="num">${num(s.prices[k])}</td>`;
   }
 };

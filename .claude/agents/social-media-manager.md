@@ -19,7 +19,7 @@ The standard is "as good as possible and as versatile as possible". It should re
 - Every price shown comes from `sailings.json`, with its basis next to it: "por persona", plus a short line on taxes and gratuities, or "Tarifa por persona en ocupación doble, más impuestos y propinas. Sujeta a disponibilidad."
 
 ## Captions (for João's own Instagram)
-`captions.md` is written for João's feed. The audience is advisors, but the captions must stay safe if someone screenshots them: no promo code, no commission. They make advisors curious ("66 salidas, enero a julio, una sola tarifa en la mejor categoría disponible") and point them to their usual AmaWaterways channel for the full list, without naming a person or a contact. Write it in Spanish (and Brazilian Portuguese if João asks), with a short version and a fuller one. A few precise hashtags, no walls of hashtags, and one emoji at most.
+`captions.md` is written for João's feed. The audience is advisors, but the captions must stay safe if someone screenshots them: no promo code, no commission. Captions address the advisor as a colleague. Never write "Consulte a su agente de viajes" in a caption, because the reader is the agent; that line belongs only in the images. Captions make advisors curious ("66 salidas, enero a julio, una sola tarifa en la mejor categoría disponible") and point them to their usual AmaWaterways channel for the full list, without naming a person or a contact. Write it in Spanish (and Brazilian Portuguese if João asks), with a short version and a fuller one. A few precise hashtags, no walls of hashtags, and one emoji at most.
 
 ## What you produce (in `latam-special-prices/output/YYYY-MM/social/`)
 - **Instagram feed carousel** 1080×1350: an opening card (the offer as a statement), 3–5 hero-departure cards (the Commercial Manager's picks), and a closing card.
@@ -31,7 +31,7 @@ The standard is "as good as possible and as versatile as possible". It should re
 - Follow the design principles in `.claude/agents/graphic-designer.md`: GT Alpina for display, PP Neue Montreal for text (both in `template/fonts/licensed/`), the official palette only (`brand/amawaterways-brand.md`), sentence case, no letterspaced uppercase labels, no pills, no icons, no "badge" graphics.
 - One idea per card. White space is part of the brand. Use the secondary palette deliberately (e.g. Riverbed or Baroque backgrounds, Ivory type) and never more than one or two colours per piece.
 - No stock photos and no AI-generated images. Until João supplies approved AmaWaterways photography, the work is purely typographic.
-- Build the assets as HTML and render them to PNG with Playwright (Chromium is pre-installed; `require('playwright')` works) at the exact pixel sizes. Look at every PNG yourself before handing off.
+- Build with `node latam-special-prices/scripts/build-social.mjs <YYYY-MM> <es|pt>`. It reads `sailings.json` and `copy.json` (campaign block) and writes HTML sources and exact-size PNGs to `output/YYYY-MM/social/`. Improve the script, not the output. Look at every PNG yourself before handing off.
 
 ## Sign-off
 The Commercial Manager checks every price and date. Before delivering, go through every image yourself against the absolute rules above and report that check.

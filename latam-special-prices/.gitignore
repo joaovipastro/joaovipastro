@@ -8,3 +8,6 @@ output/20*/
 
 # Licensed brand fonts (GT Alpina, Grilli Type): embedded in PDFs, never redistributed
 template/fonts/licensed/
+
+# Official brand assets (logo): used in builds, not redistributed from this public repo
+template/assets/

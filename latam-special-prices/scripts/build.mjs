@@ -138,7 +138,7 @@ ${body}
 html,body{margin:0;color:var(--bassoon);font:400 7.6pt/1.3 Body,Helvetica,sans-serif;font-feature-settings:"tnum" 0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .top{display:flex;justify-content:space-between;align-items:flex-end;padding-bottom:2.6mm;border-bottom:.6pt solid var(--bassoon)}
 .wordmark{font:400 15pt/1 Display,Georgia,serif;color:var(--vivace);letter-spacing:-.01em}
-.logo{height:8.5mm;width:auto;display:block}
+.logo{height:7.2mm;width:auto;display:block}
 .top .meta{font-size:7.2pt;color:var(--soft)}
 .hero{display:grid;grid-template-columns:1.3fr 1fr;gap:12mm;margin:9mm 0 0;align-items:end}
 .kicker{font:italic 400 10.5pt Display,Georgia,serif;color:var(--vivace);margin:0 0 2.5mm}
@@ -239,9 +239,9 @@ await page.evaluate(() => document.fonts.ready);
 await page.pdf({
   path: join(outDir, `${base}.pdf`), format: 'A4', printBackground: true, preferCSSPageSize: true,
   displayHeaderFooter: true, headerTemplate: '<span></span>',
-  footerTemplate: `<style>${body}</style><div style="width:100%;font:400 6.6pt Body,Helvetica,sans-serif;color:#A48E7E;padding:0 16mm;display:flex;justify-content:space-between">
-    <span>AmaWaterways · ${esc(copy.title)} · ${esc(offer.code)}</span>
-    <span><span class="pageNumber"></span> / <span class="totalPages"></span></span></div>`,
+  footerTemplate: `<style>${body}</style><div style="width:100%;font:400 6.6pt Body,Helvetica,sans-serif;color:#A48E7E;padding:0 16mm;display:flex;justify-content:space-between;align-items:flex-end">
+    <span>${esc(copy.title)} · ${esc(offer.code)} · <span class="pageNumber"></span> / <span class="totalPages"></span></span>
+    ${logoFile ? `<img src="data:${logoFile[1]};base64,${b64(logoFile[0])}" style="height:4.2mm;width:auto">` : '<span>AmaWaterways</span>'}</div>`,
 });
 await browser.close();
 console.log(`Built output/${month}/${base}.{html,pdf} — ${sailings.length} sailings, ${uniform ? 'uniform tiers' : 'per-row prices'}, headline: ${hasAlpina ? 'GT Alpina' : 'Cormorant (fallback)'}, body: ${hasMontreal ? 'PP Neue Montreal' : 'Hanken Grotesk (fallback)'}`);

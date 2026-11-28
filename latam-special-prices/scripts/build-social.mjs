@@ -67,6 +67,9 @@ function logo(colour) {
   const svg = join(ASSETS, 'logo.svg');
   const png = join(ASSETS, 'logo.png');
   if (existsSync(svg)) return `<img class="logo" src="data:image/svg+xml;base64,${readFileSync(svg).toString('base64')}" alt="AmaWaterways">`;
+  // On dark grounds (Ivory type) use the reversed Ivory logo when available.
+  const ivory = join(ASSETS, 'logo-ivory.png');
+  if (colour === C.ivory && existsSync(ivory)) return `<img class="logo" src="data:image/png;base64,${readFileSync(ivory).toString('base64')}" alt="AmaWaterways">`;
   if (existsSync(png)) return `<img class="logo" src="data:image/png;base64,${readFileSync(png).toString('base64')}" alt="AmaWaterways">`;
   return `<span class="wordmark" style="color:${colour}">AmaWaterways</span>`;
 }

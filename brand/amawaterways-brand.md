@@ -50,3 +50,9 @@ Source: "Colour Palette Overview" (`ama_brand_colors_2025 September`), supplied 
 - How the rate sheet uses it: Standard Regular for the headline, rate list, month names and itinerary names; Regular Italic for labels and the kicker. Medium is for emphasis only.
 - **Body font: PP Neue Montreal** (Pangram Pangram). João supplied it on 2026-11-28 for all other text in every AmaWaterways document: Regular, Bold, Italic, Bold Italic. It's licensed, so the same rules as GT Alpina apply: the files sit in `template/fonts/licensed/`, embedding in PDFs is permitted (fsType 0), and they're never committed, published or shared. Use the natural figures, not tabular ones, which open gaps around the 1s.
 - Fresh session or new computer: the font files must be uploaded again (or the project moved to a private repository). Until then the build falls back to Cormorant Garamond and Hanken Grotesk and prints warnings. That output is not brand-final.
+
+# Logo (official)
+- **Combination logo, horizontal, Vivace** (`AMA_COMBOHORIZONTAL_VIVACE.png`, 2048×272, transparent). João supplied it on 2026-11-28. Saved as `latam-special-prices/template/assets/logo.png`, git-ignored like the fonts.
+- **Rate sheet PDF:** top left in the header, and small at the bottom right of every page (João's placement).
+- **Social:** Vivace on light (Ivory) cards. On dark grounds (Riverbed, Baroque) the build uses `logo-ivory.png`: the same artwork recoloured in Ivory #E8E6D8, made by us. If AmaWaterways has an official reversed (white/ivory) logo, it replaces this.
+- **Email:** still a typed wordmark. Email clients need the logo hosted at a public URL; once there is one, the email uses it.

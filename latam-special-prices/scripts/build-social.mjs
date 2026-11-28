@@ -20,7 +20,7 @@ const ROOT = join(HERE, '..'); // latam-special-prices/
 const month = process.argv[2] || '2026-11';
 const lang = process.argv[3] || 'es';
 const DATA = join(ROOT, 'data', month);
-const OUT = join(ROOT, 'output', month, 'social');
+const OUT = join(ROOT, 'output', month, 'social', lang);
 const SRC = join(OUT, 'src');
 mkdirSync(SRC, { recursive: true });
 

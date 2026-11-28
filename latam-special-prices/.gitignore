@@ -13,3 +13,6 @@ template/fonts/licensed/
 template/assets/
 
 node_modules/
+
+# Private project handbook (commercial terms and decisions): kept in memory and with João, never published
+PROJECT-HANDBOOK.md

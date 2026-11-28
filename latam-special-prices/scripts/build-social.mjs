@@ -169,12 +169,13 @@ const PAD = 96;
 
 function heroCard({ s, c }, ground) {
   const t = themeOf(ground);
+  const long = c.headline.length > 34; // long headlines get more room, short ones keep the approved layout
   const D = d(s.departure);
   return `<div class="card" style="background:${t.bg};color:${t.fg};padding:${PAD}px ${PAD}px ${PAD - 8}px">
   <div class="top">${logo(t.fg)}<span class="kicker" style="color:${t.accent}">${cap(L.months[D.m])} ${D.y}</span></div>
-  <div style="margin-top:170px">
-    <h1 style="font-size:118px;line-height:1.0;max-width:860px">${nb(c.headline)}</h1>
-    <p class="line" style="margin-top:44px;font-size:34px;line-height:1.38;max-width:800px;color:${t.soft}">${nb(c.line)}</p>
+  <div style="margin-top:${long ? 120 : 170}px;margin-bottom:56px">
+    <h1 style="font-size:${long ? 108 : 118}px;line-height:1.0;max-width:860px">${nb(c.headline)}</h1>
+    <p class="line" style="margin-top:${long ? 38 : 44}px;font-size:34px;line-height:1.38;max-width:800px;color:${t.soft}">${nb(c.line)}</p>
   </div>
   <div style="margin-top:auto">
     <div class="rule" style="background:${t.hair}"></div>

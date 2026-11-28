@@ -77,7 +77,7 @@ const L = {
     months: ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'],
     mon: ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sept', 'oct', 'nov', 'dic'],
     from: 'Desde', perPerson: 'por persona', ship: 'A bordo del', dates: 'Fechas', nights: (n) => `${n} noches`,
-    small: 'Más impuestos y propinas. Sujeto a disponibilidad.',
+    small: 'En ocupación doble. Más impuestos y propinas. Sujeto a disponibilidad.',
     sailings: (n, nights) => `${n} salidas de ${nights} noches`,
     agent: 'Consulte a su agente de viajes.',
     of: 'de',
@@ -87,7 +87,7 @@ const L = {
     months: ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'],
     mon: ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'],
     from: 'A partir de', perPerson: 'por pessoa', ship: 'A bordo do', dates: 'Datas', nights: (n) => `${n} noites`,
-    small: 'Mais taxas e gorjetas. Sujeito a disponibilidade.',
+    small: 'Em ocupação dupla. Mais taxas e gorjetas. Sujeito a disponibilidade.',
     sailings: (n, nights) => `${n} saídas de ${nights} noites`,
     agent: 'Consulte seu agente de viagens.',
     of: 'de',
@@ -214,8 +214,8 @@ function closingCard() {
   const [first, second] = camp.closing.line.split(/(?<=\.)\s+/);
   const ex = data.offer.extras;
   const extras = lang === 'es'
-    ? `Tarifas por persona, en la mejor categoría disponible al reservar. Más impuestos (${L.money(ex.taxes)}) y propinas (${L.money(ex.gratuities)}) por persona en ${ex.year}. Sujeto a disponibilidad.`
-    : `Tarifas por pessoa, na melhor categoria disponível no momento da reserva. Mais taxas (${L.money(ex.taxes)}) e gorjetas (${L.money(ex.gratuities)}) por pessoa em ${ex.year}. Sujeito a disponibilidade.`;
+    ? `Tarifas por persona en ocupación doble, en la mejor categoría disponible al reservar. Más impuestos (${L.money(ex.taxes)}) y propinas (${L.money(ex.gratuities)}) por persona en ${ex.year}. Sujeto a disponibilidad.`
+    : `Tarifas por pessoa em ocupação dupla, na melhor categoria disponível no momento da reserva. Mais taxas (${L.money(ex.taxes)}) e gorjetas (${L.money(ex.gratuities)}) por pessoa em ${ex.year}. Sujeito a disponibilidade.`;
   return `<div class="card" style="background:${t.bg};color:${t.fg};padding:${PAD}px ${PAD}px ${PAD - 8}px">
   <div class="top">${logo(t.fg)}<span class="kicker" style="color:${t.accent}">${nightsAll ? L.sailings(sailings.length, nightsAll) : sailings.length}</span></div>
   <div style="margin-top:150px">
@@ -266,7 +266,7 @@ function square() {
   <div style="margin-top:auto;display:flex;flex-direction:column;gap:22px;font-size:40px">
     ${tiers.map((x) => `<div class="leaders"><span class="alp">${x.label}</span><span class="dots" style="color:${t.dots}"></span><span class="alp">${L.money(x.price)}</span></div>`).join('')}
   </div>
-  <p class="small" style="margin-top:30px;color:${t.soft}">${lang === 'es' ? 'Tarifa por persona. ' : 'Tarifa por pessoa. '}${L.small}</p>
+  <p class="small" style="margin-top:30px;color:${t.soft}">${L.small.replace(/^En ocupación doble\. /, 'Tarifa por persona en ocupación doble. ').replace(/^Em ocupação dupla\. /, 'Tarifa por pessoa em ocupação dupla. ')}</p>
 </div>`;
 }
 

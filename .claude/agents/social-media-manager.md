@@ -27,6 +27,12 @@ The standard is "as good as possible and as versatile as possible". It should re
 - **Square** 1080×1080: one version that works anywhere, including WhatsApp forwards.
 - `captions.md`.
 
+## Approved reference (November 2026)
+João approved the November carousel as the standard: "There's a bit of storytelling and the dates are well reflected." Keep that formula:
+- Each hero headline tells a small story of place and season ("Semana Santa entre castillos y viñedos del Mosela", "El Duero, en pleno verano"). Don't shorten a headline João likes; adjust the spacing instead.
+- One supporting line with the route, dates and ship, then a ship and dates row, then "Desde USD …".
+- The dates are always visible and exact.
+
 ## Design rules
 - Follow the design principles in `.claude/agents/graphic-designer.md`: GT Alpina for display, PP Neue Montreal for text (both in `template/fonts/licensed/`), the official palette only (`brand/amawaterways-brand.md`), sentence case, no letterspaced uppercase labels, no pills, no icons, no "badge" graphics.
 - One idea per card. White space is part of the brand. Use the secondary palette deliberately (e.g. Riverbed or Baroque backgrounds, Ivory type) and never more than one or two colours per piece.

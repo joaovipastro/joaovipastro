@@ -59,7 +59,14 @@ const display = hasAlpina
       .map(([f, w, st]) => `@font-face{font-family:Display;src:url(data:font/otf;base64,${b64(join(LIC, f))}) format('opentype');font-weight:${w};font-style:${st}}`).join('\n')
   : `@font-face{font-family:Display;src:url(data:font/woff2;base64,${b64(join(FONTS, 'Cormorant-Garamond.woff2'))}) format('woff2');font-weight:300 700}
 @font-face{font-family:Display;src:url(data:font/woff2;base64,${b64(join(FONTS, 'Cormorant-Garamond-Italic.woff2'))}) format('woff2');font-weight:300 700;font-style:italic}`;
-const body = `@font-face{font-family:Body;src:url(data:font/woff2;base64,${b64(join(FONTS, 'Hanken-Grotesk.woff2'))}) format('woff2');font-weight:300 700}
+// Body face: official PP Neue Montreal (licensed, git-ignored) when present; otherwise Hanken Grotesk, with a warning.
+const hasMontreal = existsSync(join(LIC, 'PPNeueMontreal-Regular.ttf'));
+if (!hasMontreal) console.warn('WARNING: PP Neue Montreal not found in template/fonts/licensed/ — using Hanken Grotesk fallback. Not brand-final.');
+const body = hasMontreal
+  ? [['PPNeueMontreal-Regular.ttf', '300 499', 'normal'], ['PPNeueMontreal-Bold.ttf', '500 800', 'normal'],
+     ['PPNeueMontreal-Italic.ttf', '300 499', 'italic'], ['PPNeueMontreal-BoldItalic.ttf', '500 800', 'italic']]
+      .map(([f, w, st]) => `@font-face{font-family:Body;src:url(data:font/ttf;base64,${b64(join(LIC, f))}) format('truetype');font-weight:${w};font-style:${st}}`).join('\n')
+  : `@font-face{font-family:Body;src:url(data:font/woff2;base64,${b64(join(FONTS, 'Hanken-Grotesk.woff2'))}) format('woff2');font-weight:300 700}
 @font-face{font-family:Body;src:url(data:font/woff2;base64,${b64(join(FONTS, 'Hanken-Grotesk-Italic.woff2'))}) format('woff2');font-weight:300 700;font-style:italic}`;
 
 const logoPath = join(ROOT, 'template', 'assets', 'logo.svg');
@@ -164,8 +171,8 @@ td.month{position:relative}
 .mname{display:block;font:400 11.5pt/1.05 Display,Georgia,serif}
 .mcount{display:block;font-size:6.6pt;color:var(--soft);margin-top:.6mm}
 tr{break-inside:avoid}
-.dates{white-space:nowrap;font-feature-settings:"tnum" 1}
-.ship{font-weight:500}
+.dates{white-space:nowrap}
+.ship{font-weight:400;letter-spacing:.005em}
 .itin{font:400 8.1pt/1.2 Display,Georgia,serif}
 .route{color:var(--soft)}
 .note{font:italic 400 8pt Display,Georgia,serif;color:var(--vivace);white-space:nowrap}
@@ -234,4 +241,4 @@ await page.pdf({
     <span><span class="pageNumber"></span> / <span class="totalPages"></span></span></div>`,
 });
 await browser.close();
-console.log(`Built output/${month}/${base}.{html,pdf} — ${sailings.length} sailings, ${uniform ? 'uniform tiers' : 'per-row prices'}, headline font: ${hasAlpina ? 'GT Alpina' : 'Cormorant (fallback)'}`);
+console.log(`Built output/${month}/${base}.{html,pdf} — ${sailings.length} sailings, ${uniform ? 'uniform tiers' : 'per-row prices'}, headline: ${hasAlpina ? 'GT Alpina' : 'Cormorant (fallback)'}, body: ${hasMontreal ? 'PP Neue Montreal' : 'Hanken Grotesk (fallback)'}`);

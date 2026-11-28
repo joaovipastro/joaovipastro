@@ -193,19 +193,36 @@ add('calendar', section('calendar', 'slide ivory', `<p class="eyebrow">El calend
   return `<div class="bar"><p class="bar-n">${v.n}</p><div class="bar-col" style="height:${h}px">${hs ? `<div class="bar-ss" style="height:${hs}px"></div>` : ''}</div><p class="bar-m">${cap(MONTHS[m - 1])}</p></div>`; }).join('')}</div>
 ${ssRows.length ? `<p class="small legend"><span class="vv">■</span> Semana Santa: ${ssRows.length} salidas</p>` : ''}${footer(false)}`, ''));
 
-// 5. Regions
+// 5. Regions: an opener per region, then one slide per itinerary with its route map
+// Route maps are João's files: template/route-maps.json maps an itinerary name to an uploaded /_blob/… url.
+// Until a map is set, the slide carries an empty, sized image frame (alt text names the itinerary).
+const ROUTE_MAPS = JSON.parse(readFileSync(join(ROOT, 'template', 'route-maps.json'), 'utf8'));
+const slug = (t) => t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 56);
+const missingMaps = [];
 for (const r of regions) {
-  const itCount = {}; r.rows.forEach((s) => { const k = `${s.itinerary}|${portName(s.embark)} – ${portName(s.disembark)}`; itCount[k] = (itCount[k] || 0) + 1; });
-  const big = r.rows.length > 5;
-  const right = big
-    ? (() => { const all = Object.entries(itCount).sort((a, b) => b[1] - a[1]); const top = all.slice(0, 5); const rest = all.slice(5); const restN = rest.reduce((a, [, n]) => a + n, 0);
-        return `<div class="itins">${top.map(([k, n]) => { const [it, rt] = k.split('|'); return `<div class="itin"><p class="itin-n">${n}</p><div><p class="itin-t">${esc(it)}</p><p class="itin-r">${esc(rt)}</p></div></div>`; }).join('')}${rest.length ? `<div class="itin"><p class="itin-n">${restN}</p><div><p class="itin-t">${rest.length} itinerarios más</p><p class="itin-r">Detalle en las páginas siguientes</p></div></div>` : ''}</div>`; })()
-    : `<div class="mini">${r.rows.map((s) => `<div class="mini-r"><p class="mini-d">${range(s.departure, s.return)}</p><div><p class="itin-t">${esc(s.itinerary)}</p><p class="itin-r">${esc(s.ship)} · ${esc(portName(s.embark))} – ${esc(portName(s.disembark))}${s.notes ? ` · <i>${esc(s.notes)}</i>` : ''}</p></div></div>`).join('')}</div>`;
-  add(`r-${r.key}`, section(`r-${r.key}`, 'slide ivory region', `<div class="two map-two">
-${map({ w: 880, h: 792, routes: r.routes, labels: r.labels, minSpan: r.minSpan, digits: r.key === 'danube' ? 0 : 1 })}
-<div class="col"><p class="eyebrow">${r.rows.length} ${r.rows.length === 1 ? 'salida' : 'salidas'} · ${esc(ships(r.rows))}</p><h2>${esc(r.title)}</h2><p class="body">${esc(r.lead)}</p>${right}</div>
-</div>`, 'Mapa ilustrativo: la ruta sigue el río entre los puertos de embarque y desembarque.'));
-  if (big) chunk(r.rows, 9).forEach((rows, i, all) => add(`t-${r.key}-${i + 1}`, section(`t-${r.key}-${i + 1}`, 'slide ivory', `<p class="eyebrow">${esc(r.title)} · salidas${all.length > 1 ? ` (${i + 1} de ${all.length})` : ''}</p>${table(rows, false)}${footer(false)}`, '')));
+  const its = [...new Set(r.rows.map((s) => s.itinerary))]
+    .sort((a, b) => r.rows.find((s) => s.itinerary === a).departure.localeCompare(r.rows.find((s) => s.itinerary === b).departure));
+  const itRows = its.map((it) => ({ it, rows: r.rows.filter((s) => s.itinerary === it) }));
+  add(`r-${r.key}`, section(`r-${r.key}`, 'slide riverbed opener', `<p class="eyebrow">${r.rows.length} ${r.rows.length === 1 ? 'salida' : 'salidas'} · ${its.length} ${its.length === 1 ? 'itinerario' : 'itinerarios'}</p>
+<h2 class="op-h">${esc(r.title)}</h2><p class="body light op-lead">${esc(r.lead)}</p>
+<div class="op-list${itRows.length > 4 ? ' cols' : ''}">${itRows.map(({ it, rows }) => `<div class="op-it"><p class="op-n">${rows.length}</p><p class="op-t">${esc(it)}</p></div>`).join('')}</div>${footer(true)}`,
+    `Barcos: ${ships(r.rows)}.`));
+  for (const { it, rows } of itRows) {
+    const id = `i-${slug(it)}`;
+    const dirs = [...new Set(rows.map((s) => `${portName(s.embark)} – ${portName(s.disembark)}`))];
+    const src = ROUTE_MAPS[it];
+    if (!src) missingMaps.push(it);
+    const mapEl = src
+      ? `<img class="route-map" src="${src}" alt="Mapa del itinerario ${esc(it)}">`
+      : `<img class="route-map" alt="Mapa del itinerario ${esc(it)} (pendiente)">`;
+    add(id, section(id, 'slide ivory route', `<div class="rt">${mapEl}
+<div class="rt-col"><p class="eyebrow">${esc(r.title)} · ${rows.length} ${rows.length === 1 ? 'salida' : 'salidas'}</p>
+<h2 class="rt-h">${esc(it)}</h2>
+<p class="rt-route">${dirs.map(esc).join('<br>')}</p>
+<p class="rt-ships">${nights.length === 1 ? `${nights[0]} noches · ` : ''}${esc(ships(rows))}</p>
+<div class="dlist">${rows.map((s) => `<div class="drow"><p class="dd">${range(s.departure, s.return)}</p><p class="ds">${esc(s.ship)}${dirs.length > 1 ? ` · ${esc(portName(s.embark))} – ${esc(portName(s.disembark))}` : ''}${s.notes ? ` · <i>${esc(s.notes)}</i>` : ''}</p></div>`).join('')}</div>
+</div></div>${footer(false)}`, ''));
+  }
 }
 
 // 6. Semana Santa
@@ -300,6 +317,23 @@ h2{font-size:72px;line-height:1.05;margin:0 0 32px}
 .step{flex:1;border-top:2px solid ${C.allegretto};padding-top:24px}
 .step-n{font-family:'GT Alpina',Georgia,serif;font-size:96px;color:${C.vivace};margin:0 0 16px;line-height:1}
 .terms .col .small{margin-bottom:14px}
+.opener .op-h{font-size:120px;line-height:1;color:${C.ivory};margin:0 0 32px}
+.op-lead{max-width:1300px}
+.op-list{display:flex;flex-direction:column;margin-top:16px;max-width:1300px}
+.op-list.cols{display:grid;grid-template-columns:1fr 1fr;column-gap:72px}
+.op-it{display:flex;align-items:baseline;gap:24px;padding:12px 0;border-top:2px solid ${C.allegretto}}
+.op-n{font-family:'GT Alpina',Georgia,serif;font-size:40px;margin:0;width:56px;color:${C.ivory};line-height:1}
+.op-t{font-family:'GT Alpina',Georgia,serif;font-size:32px;margin:0;line-height:1.2;color:${C.ivory}}
+.rt{display:flex;gap:64px;align-items:flex-start}
+.route-map{flex:none;width:960px;height:760px;object-fit:contain;background:${C.silenzio}}
+.rt-col{flex:1}
+.rt-h{font-size:56px;line-height:1.08;margin:0 0 20px}
+.rt-route{font-family:'GT Alpina',Georgia,serif;font-size:32px;margin:0 0 8px;line-height:1.3}
+.rt-ships{font-size:24px;margin:0 0 20px;line-height:1.4}
+.dlist{display:flex;flex-direction:column}
+.drow{display:flex;gap:20px;align-items:baseline;padding:8px 0;border-top:2px solid ${C.allegretto}}
+.dd{font-family:'GT Alpina',Georgia,serif;font-size:28px;margin:0;width:220px;flex:none;color:${C.vivace};line-height:1.2}
+.ds{font-size:24px;margin:0;line-height:1.3}
 .foot{position:absolute;left:128px;bottom:64px;width:1664px;display:flex;justify-content:space-between;align-items:flex-end}
 .foot-t{font-size:24px;margin:0;color:${C.bassoon};opacity:.7}
 .riverbed .foot-t,.baroque .foot-t{color:${C.ivory}}
@@ -315,7 +349,7 @@ const deck = {
   title: deckCfg.title || `Europa en ${last[0]} · Tarifa fija LATAM`, order: slides.map((s) => s.id),
   sections: {
     s1: { description: 'La oferta, el mapa y el calendario.', start: 'cover' },
-    s2: { description: 'Las regiones, con mapa y salidas.', start: `r-${regions[0].key}` },
+    s2: { description: 'Las regiones y sus itinerarios, cada uno con su mapa y sus salidas.', start: `r-${regions[0].key}` },
     s3: { description: 'Fechas clave, cómo reservar y condiciones.', start: slides.find((s) => s.id === 'semana-santa' || s.id === 'julio' || s.id === 'noventa')?.id || 'reservar' },
   },
   faces: deckCfg.faces, designSystems: [],
@@ -324,5 +358,6 @@ writeFileSync(join(out, 'project', 'deck.json'), JSON.stringify(deck, null, 1));
 writeFileSync(join(out, 'project', 'deck.css'), css.trim() + '\n');
 for (const s of slides) writeFileSync(join(out, 'project', 'slides', `${s.id}.html`), s.html);
 const all = slides.map((s) => s.html).join('');
+if (missingMaps.length) console.warn(`Route maps pending (${missingMaps.length}): add /_blob urls to template/route-maps.json →\n  - ${missingMaps.join('\n  - ')}`);
 if (all.includes(offer.code) || /\bBCA\b/.test(all)) { console.error('ERROR: promo code or BCA in the deck'); process.exit(1); }
 console.log(`Deck: ${slides.length} slides → output/${month}/deck/project (${regions.length} regions)`);

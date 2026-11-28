@@ -12,7 +12,10 @@ You are the Sales Engagement Manager. Your deck goes to LATAM travel partners (a
 
 The script reads `data/YYYY-MM/sailings.json` and `copy.json`, groups the sailings by river region, draws one map per region from Natural Earth data (borders, rivers, routes traced port to port along the river), and writes the slides:
 - Cover, the offer (three fares, ocupación doble, taxes and gratuities, no deadline / availability), the overview map of Europe, the calendar month by month.
-- One slide per region: map, story, ships, itineraries. Large regions get departure tables after it.
+- One opener per region (story, itineraries), then **one slide per itinerary**: João's official route map on the left, and the route, ships and every departure date on the right.
+
+## Route maps (João's official maps)
+`template/route-maps.json` maps each itinerary name (exactly as in `sailings.json`) to its uploaded map (`/_blob/…`). Upload a new map to the deck artifact as an asset, then put its url in the file. An itinerary without a map gets an empty, sized image frame, and the build lists every map still pending. Never draw or substitute a route map yourself; the generated overview map of Europe is the only drawn map.
 - Semana Santa and the July holidays, the 90-day note, how to book, terms, and a close.
 
 Improve the script, not the output, so every month benefits. A new itinerary name stops the build until you add it to `REGIONS`. A new port needs coordinates in `W` and a Spanish name in `NAME`.

@@ -47,6 +47,6 @@ Source: "Colour Palette Overview" (`ama_brand_colors_2025 September`), supplied 
 # Typography (official)
 - **Headline font: GT Alpina** (Grilli Type, by Reto Moser). João supplied it on 2026-11-28. The styles we have: Standard Regular, Standard Medium, Standard Regular Italic, Standard Light Italic, Condensed Regular.
 - **Licensed font.** The files live in `latam-special-prices/template/fonts/licensed/`, which is git-ignored on purpose. Embedding them in PDFs is permitted (fsType 8). Never commit them, never put them in a public page or Artifact, and never send the font files anywhere.
-- How the rate sheet uses it: Standard Regular for the title, prices, month headings and terms heading; Light Italic for the placeholder wordmark. Medium is for emphasis only.
-- **Body font: still to be confirmed.** Inter is a placeholder. The brand sheets set their body text in a grotesque sans-serif we don't have yet.
+- How the rate sheet uses it: Standard Regular for the headline, rate list, month names and itinerary names; Regular Italic for labels and the kicker. Medium is for emphasis only.
+- **Body font: still to be confirmed.** Hanken Grotesk is the placeholder. The brand sheets set their body text in a grotesque sans-serif we don't have yet.
 - Fresh session or new computer: the font files must be uploaded again (or the project moved to a private repository). Until then the build falls back to Cormorant Garamond and prints a warning. That output is not brand-final.

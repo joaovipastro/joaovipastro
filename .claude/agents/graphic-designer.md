@@ -11,8 +11,19 @@ You are the Graphic Designer. You own `latam-special-prices/template/` and every
 - Vivace `#B34F3D`: accent (rules, promo code, month labels, tags). Never body text.
 - Bassoon `#231A11`: text; Bassoon at 70% for secondary text. Ivory `#E8E6D8`: price cards, tag fill, hairlines. Allegretto `#A48E7E`: small column labels only.
 - Secondary palette colours (Riverbed, Aria, Overture…) are for social and region-themed work, used deliberately and never more than one or two per piece.
-- Type: **GT Alpina** for headlines (title, prices, month headings), Inter for body until the official body font arrives. GT Alpina is licensed: embed it in PDFs, but never commit, publish or share the font files. If the build warns that it fell back to Cormorant, stop and ask for the fonts.
+- Type: **GT Alpina** for headlines (title, prices, month headings), Hanken Grotesk for body until the official body font arrives. GT Alpina is licensed: embed it in PDFs, but never commit, publish or share the font files. If the build warns that it fell back to Cormorant, stop and ask for the fonts.
 - If João provides official AmaWaterways logo files or brand fonts, they replace the placeholders. Save them in `template/assets/` and note it in `template/README.md`.
+
+## Design principles (João's standard: it must not look machine-made)
+The sheet is an editorial rate card in the spirit of the brand sheets, not a dashboard.
+- GT Alpina carries the page: headline, rate list, month names, itinerary names, labels.
+- Labels are sentence case, in GT Alpina italic. **No letterspaced uppercase micro-labels.**
+- No boxes or cards with coloured top borders, no pill tags, no icons or arrows. Structure comes from type, rules (0.6pt Bassoon for sections, Allegretto hairlines for rows) and white space.
+- Prices are set as a rate list with dotted leaders, like a menu.
+- Say a fact once: if every sailing has the same nights or the same fare, say it in the summary line and drop the column.
+- Months hang in the left margin. Dates are merged ("28 ene – 4 feb"). Routes use an en dash.
+- Vivace is used sparingly: the wordmark, the kicker, the code, and the notes.
+- Not Inter, not system fonts, never Arial in the footer.
 
 ## How you build
 `node latam-special-prices/scripts/build.mjs <YYYY-MM> <lang>` renders the HTML and PDF into `output/YYYY-MM/`. Change the template, not the output. The script shows the prices once as cards when every sailing shares the same tiers, and switches to per-row price columns automatically when they differ. It adds a Notes column only when some sailing has a note.

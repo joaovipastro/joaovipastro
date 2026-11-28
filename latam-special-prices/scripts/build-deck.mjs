@@ -324,8 +324,8 @@ h2{font-size:72px;line-height:1.05;margin:0 0 32px}
 .op-it{display:flex;align-items:baseline;gap:24px;padding:12px 0;border-top:2px solid ${C.allegretto}}
 .op-n{font-family:'GT Alpina',Georgia,serif;font-size:40px;margin:0;width:56px;color:${C.ivory};line-height:1}
 .op-t{font-family:'GT Alpina',Georgia,serif;font-size:32px;margin:0;line-height:1.2;color:${C.ivory}}
-.rt{display:flex;gap:64px;align-items:flex-start}
-.route-map{flex:none;width:960px;height:760px;object-fit:contain;background:${C.silenzio}}
+.rt{display:flex;gap:64px;align-items:center;height:792px}
+.route-map{flex:none;width:1000px;height:457px;object-fit:contain;background:${C.silenzio}}
 .rt-col{flex:1}
 .rt-h{font-size:56px;line-height:1.08;margin:0 0 20px}
 .rt-route{font-family:'GT Alpina',Georgia,serif;font-size:32px;margin:0 0 8px;line-height:1.3}

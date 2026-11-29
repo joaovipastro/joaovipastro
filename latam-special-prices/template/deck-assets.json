@@ -1,11 +1,102 @@
 {
-  "title": "Europa en 2027 · Tarifa fija LATAM",
-  "deckUrl": "https://claude.ai/artifact/6s79z41RB33cXSgQRTPeip",
-  "logo": "/_blob/2ac9f4abf91e51d3cf504fc35403c323",
-  "logoIvory": "/_blob/c5704c0278ad555f381e05acca144c00",
-  "faces": {
-    "gt-alpina": { "family": "GT Alpina", "src": "/_blob/a20d1490bc1de037804a7013a29fa383" },
-    "gt-alpina-italic": { "family": "GT Alpina Italic", "src": "/_blob/222542037913f1adf648d2be1ed4a2b7" },
-    "pp-neue-montreal": { "family": "PP Neue Montreal", "src": "/_blob/8016ac81d303babbff6b13159f29269c" }
+  "es": {
+    "title": "Europa en 2027 · Tarifa fija LATAM",
+    "deckUrl": "https://claude.ai/artifact/6s79z41RB33cXSgQRTPeip",
+    "logo": "/_blob/2ac9f4abf91e51d3cf504fc35403c323",
+    "logoIvory": "/_blob/c5704c0278ad555f381e05acca144c00",
+    "faces": {
+      "gt-alpina": {
+        "family": "GT Alpina",
+        "src": "/_blob/a20d1490bc1de037804a7013a29fa383"
+      },
+      "gt-alpina-italic": {
+        "family": "GT Alpina Italic",
+        "src": "/_blob/222542037913f1adf648d2be1ed4a2b7"
+      },
+      "pp-neue-montreal": {
+        "family": "PP Neue Montreal",
+        "src": "/_blob/8016ac81d303babbff6b13159f29269c"
+      }
+    }
+  },
+  "pt": {
+    "title": "Europa em 2027 · Tarifa fixa LATAM",
+    "deckUrl": "https://claude.ai/artifact/2pfLY8Ka9g91jfbMg9NvQX",
+    "logo": "/_blob/5815e273d273781b5a09a258ca7578f9",
+    "logoIvory": "/_blob/180c6ebb01cdebdd9e2e82e27ec367e5",
+    "faces": {
+      "gt-alpina": {
+        "family": "GT Alpina",
+        "src": "/_blob/48626a8c1e291685e64ab346472263d7"
+      },
+      "gt-alpina-italic": {
+        "family": "GT Alpina Italic",
+        "src": "/_blob/5724e9ff3efcac2c6e1441623b477e9b"
+      },
+      "pp-neue-montreal": {
+        "family": "PP Neue Montreal",
+        "src": "/_blob/37aa4b7cd516033b57b6978516cc754b"
+      }
+    },
+    "mapBlobs": {
+      "/_blob/053527610a7d6ffbf2e7a5401ccdcd77": "/_blob/6a333bb77acb65337bd8331acee58d46",
+      "/_blob/198bb872b78c89ab44e20096ae6f2060": "/_blob/2b54709f2f1f422af4672c93f1bcf668",
+      "/_blob/20aa01ccf2f25dd013c4f09b67410ee6": "/_blob/782c52e1bde2af0ca5509c86c9a56a91",
+      "/_blob/3b9b3a0ac6d51dfeda88363f00edb9f6": "/_blob/517663d482ba4a599b75082f6c622973",
+      "/_blob/418e2b34174956bbbc9c7afba16341f4": "/_blob/6a2aa159e1ad8c10788ddbb75a36e9d5",
+      "/_blob/4de9be687d818a03bc318b7d111bc9bc": "/_blob/f301efc8d408970db0c61beb279d214d",
+      "/_blob/6c0c4f8a4e25f511741a234e5b5ff5d7": "/_blob/f45b6631c96ad1e8fdea7edbea2f59e5",
+      "/_blob/76b9a941f7d013a3ac1c98fda51087a7": "/_blob/3fbcc0c74c244ff67d4f94c8e8d4f149",
+      "/_blob/7ccf18f866004245fdd2d2ed56c58606": "/_blob/f491dfd6f1892b5cc6155095e5c54eb5",
+      "/_blob/856d67a4c0bdc3a3ed8cfe4e3ff89334": "/_blob/0fba6d6a9921c618d6780b7dae84b823",
+      "/_blob/b7a416dfde21143b26a18e82272c7bff": "/_blob/2208c2a0d834c778b682c217a9ce006d",
+      "/_blob/bc9dc317c810ee71ba5fccd572a8fe06": "/_blob/f7014fc08a93a94edf33f83207a4eb09",
+      "/_blob/c55e8e14adcb6e28385377f3a2fe83c3": "/_blob/26156913d2f1947bbe09a61184e9df76",
+      "/_blob/d2371a9ebee77c8d6ed736a9897efe9f": "/_blob/9c798ec0433adcaf8c6946bfbe6097c3",
+      "/_blob/e778af911a49172740b9feb992ef4770": "/_blob/6bce4546e3ee2d388f4e09b63a454474",
+      "/_blob/e834c273b02f9ff8403d116b97d3f3cd": "/_blob/125d58dd3c3f4626db60b1fd5610c022",
+      "/_blob/faff7d9db1078b2a1a669d1a31b5b04e": "/_blob/a726a0ad3d4ec9f6e9389312e00c9a99",
+      "/_blob/fe78b7b94b64deb161ce1e9c7a3634f0": "/_blob/0afb06764ca2385fb671b997d8affc0a"
+    }
+  },
+  "en": {
+    "title": "Europe in 2027 · LATAM Fixed Fare",
+    "deckUrl": "https://claude.ai/artifact/HyUDaYKZQpL84RDVro8c7m",
+    "logo": "/_blob/b44d8faf4db84289e8c33f77e0867046",
+    "logoIvory": "/_blob/d188b85a87dbb414db28e7efa86928ac",
+    "faces": {
+      "gt-alpina": {
+        "family": "GT Alpina",
+        "src": "/_blob/2f72f9aaf901408878a8ff98fc13c439"
+      },
+      "gt-alpina-italic": {
+        "family": "GT Alpina Italic",
+        "src": "/_blob/b76dfc3ba0fa04f564751077e4c3ca76"
+      },
+      "pp-neue-montreal": {
+        "family": "PP Neue Montreal",
+        "src": "/_blob/ed5e1b0f6d6991b50cde77dc3357e58a"
+      }
+    },
+    "mapBlobs": {
+      "/_blob/4de9be687d818a03bc318b7d111bc9bc": "/_blob/c5af06e691f19687561489456f1ffd9b",
+      "/_blob/6c0c4f8a4e25f511741a234e5b5ff5d7": "/_blob/952679c509bccc2e25d2ca22f7f79c0b",
+      "/_blob/76b9a941f7d013a3ac1c98fda51087a7": "/_blob/c4a2e2475ebe1949b2985e09efccf488",
+      "/_blob/7ccf18f866004245fdd2d2ed56c58606": "/_blob/b87c338e52ec5be51f78a8c602a4a34d",
+      "/_blob/856d67a4c0bdc3a3ed8cfe4e3ff89334": "/_blob/26136744d4eecdaf3bb6b9b53d10c04d",
+      "/_blob/b7a416dfde21143b26a18e82272c7bff": "/_blob/81be936ef2e1cca048443565e05aca17",
+      "/_blob/bc9dc317c810ee71ba5fccd572a8fe06": "/_blob/6042d3d37112d6a205ed8d6d9f53fbe6",
+      "/_blob/c55e8e14adcb6e28385377f3a2fe83c3": "/_blob/ed531c93afa59a5596989d8cb808d09f",
+      "/_blob/d2371a9ebee77c8d6ed736a9897efe9f": "/_blob/19c90c669fec7edb21715fd424f5f90d",
+      "/_blob/e778af911a49172740b9feb992ef4770": "/_blob/b9f6fb0014588ddb045179644aca1bba",
+      "/_blob/e834c273b02f9ff8403d116b97d3f3cd": "/_blob/8ee38f15dcf3870a521cd1b50b183b88",
+      "/_blob/faff7d9db1078b2a1a669d1a31b5b04e": "/_blob/2259ffc221b864c51295c0639d8e95c0",
+      "/_blob/fe78b7b94b64deb161ce1e9c7a3634f0": "/_blob/1a624ab51554c3bce263bf338eeaae1a",
+      "/_blob/053527610a7d6ffbf2e7a5401ccdcd77": "/_blob/fa92e3200bce937721206c65a4814e29",
+      "/_blob/198bb872b78c89ab44e20096ae6f2060": "/_blob/accb5812ce528673166d890e4797e4a6",
+      "/_blob/20aa01ccf2f25dd013c4f09b67410ee6": "/_blob/4f895322ee86ab84e51d7ca8f872b26e",
+      "/_blob/3b9b3a0ac6d51dfeda88363f00edb9f6": "/_blob/54246a8620b00924661cae5477b5de6d",
+      "/_blob/418e2b34174956bbbc9c7afba16341f4": "/_blob/54c9676d583afb8ce492b0f2ba52ce32"
+    }
   }
 }

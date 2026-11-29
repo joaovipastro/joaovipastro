@@ -1,5 +1,5 @@
 // Builds the partner presentation (Slides artifact files) from the month's data.
-// Usage: node scripts/build-deck.mjs <YYYY-MM> [es|pt]   (default es)
+// Usage: node scripts/build-deck.mjs <YYYY-MM> [es|pt|en]   (default es)
 // Writes output/<YYYY-MM>/deck/<lang>/project/{deck.json,deck.css,slides/*.html}; publish that folder
 // to that language's deck artifact (deckUrls in template/deck-assets.json; see
 // .claude/agents/sales-engagement-manager.md).
@@ -16,7 +16,7 @@ import { feature, mesh } from 'topojson-client';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const month = process.argv[2];
 const lang = process.argv[3] || 'es';
-if (!month) { console.error('Usage: node scripts/build-deck.mjs <YYYY-MM> [es|pt]'); process.exit(1); }
+if (!month) { console.error('Usage: node scripts/build-deck.mjs <YYYY-MM> [es|pt|en]'); process.exit(1); }
 const data = JSON.parse(readFileSync(join(ROOT, 'data', month, 'sailings.json'), 'utf8'));
 const copy = JSON.parse(readFileSync(join(ROOT, 'data', month, 'copy.json'), 'utf8'));
 const DECKS = JSON.parse(readFileSync(join(ROOT, 'template', 'deck-assets.json'), 'utf8'));
@@ -164,8 +164,10 @@ const section = (id, cls, inner, notes) => {
 const priceBand = () => `<div class="pband"><p class="pline">${offer.tiers.map((t) => `<span class="pt"><span class="pn">${esc(es.tierLabels[t.key])}</span> <span class="pp">${money(t.price)}</span></span>`).join('<span class="psep">·</span>')}<span class="pper">${esc(es.perPerson)}</span></p><p class="pcond">${esc(es.extrasLine)}</p></div>`;
 const rateList = (dark) => `<div class="rates${dark ? ' dark' : ''}">${offer.tiers.map((t) => `<div class="rate"><p class="rname">${esc(es.tierLabels[t.key])}</p><div class="leader"></div><p class="rprice">${money(t.price)}</p></div>`).join('')}</div>`;
 const basis = f(T.basis, { taxes: money(ex.taxes), gratuities: money(ex.gratuities), year: ex.year });
+// Sailing notes come from the Spanish rate sheet; T.notes translates them (e.g. Semana Santa → Holy Week).
+const note = (n) => (T.notes || {})[n] || n;
 const ships = (rows) => [...new Set(rows.map((s) => s.ship))].sort().join(', ');
-const table = (rows, dark) => `<table class="dep${dark ? ' dark' : ''}"><tr><th style="width:21%">${esc(T.table.dates)}</th><th style="width:15%">${esc(T.table.ship)}</th><th style="width:36%">${esc(T.table.itinerary)}</th><th style="width:28%">${esc(T.table.route)}</th></tr>${rows.map((s) => `<tr><td>${range(s.departure, s.return)}</td><td>${esc(s.ship)}</td><td>${esc(s.itinerary)}${s.notes ? ` · ${esc(s.notes)}` : ''}</td><td>${esc(portName(s.embark))} – ${esc(portName(s.disembark))}</td></tr>`).join('')}</table>`;
+const table = (rows, dark) => `<table class="dep${dark ? ' dark' : ''}"><tr><th style="width:21%">${esc(T.table.dates)}</th><th style="width:15%">${esc(T.table.ship)}</th><th style="width:36%">${esc(T.table.itinerary)}</th><th style="width:28%">${esc(T.table.route)}</th></tr>${rows.map((s) => `<tr><td>${range(s.departure, s.return)}</td><td>${esc(s.ship)}</td><td>${esc(s.itinerary)}${s.notes ? ` · ${esc(note(s.notes))}` : ''}</td><td>${esc(portName(s.embark))} – ${esc(portName(s.disembark))}</td></tr>`).join('')}</table>`;
 const chunk = (arr, n) => { const k = Math.ceil(arr.length / n); const per = Math.ceil(arr.length / k); return Array.from({ length: k }, (_, i) => arr.slice(i * per, (i + 1) * per)); };
 
 const slides = [];
@@ -231,7 +233,7 @@ for (const r of regions) {
 <h2 class="rt-h">${esc(it)}</h2>
 <p class="rt-route">${dirs.map(esc).join('<br>')}</p>
 <p class="rt-ships">${nights.length === 1 ? `${f(T.nights, { n: nights[0] })} · ` : ''}${esc(ships(rows))}</p>
-<div class="dlist${rows.length > 7 ? ' two-c' : ''}">${rows.map((s) => `<div class="drow"><p class="dd">${range(s.departure, s.return)}</p><p class="ds">${esc(s.ship)}${dirs.length > 1 ? ` · ${esc(portName(s.embark))} – ${esc(portName(s.disembark))}` : ''}${s.notes ? ` · <i>${esc(s.notes)}</i>` : ''}</p></div>`).join('')}</div>
+<div class="dlist${rows.length > 7 ? ' two-c' : ''}">${rows.map((s) => `<div class="drow"><p class="dd">${range(s.departure, s.return)}</p><p class="ds">${esc(s.ship)}${dirs.length > 1 ? ` · ${esc(portName(s.embark))} – ${esc(portName(s.disembark))}` : ''}${s.notes ? ` · <i>${esc(note(s.notes))}</i>` : ''}</p></div>`).join('')}</div>
 </div></div>${priceBand()}${footer(false)}`, ''));
   }
 }

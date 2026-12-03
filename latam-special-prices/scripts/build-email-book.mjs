@@ -25,6 +25,7 @@ if (!month || !set || !['es', 'pt', 'en'].includes(lang)) {
 const DATA = join(ROOT, 'data', month);
 const OUT = join(ROOT, 'output', month, 'email', set);
 const LOGO = 'amawaterways-logo.png';
+const RES_EMAIL = 'latamreservas@amawaterways.com';
 const book = JSON.parse(readFileSync(join(DATA, 'products.json'), 'utf8'));
 const copyAll = JSON.parse(readFileSync(join(DATA, 'copy.json'), 'utf8'));
 const cl = copyAll[lang];
@@ -59,7 +60,7 @@ const UI = {
     tiers: base.tierLabels || { ventana: 'Ventana', balcon_frances: 'Balcón Francés', doble_balcon: 'Doble Balcón' },
     extras: (t, g) => `Más impuestos (USD ${t}) y propinas (USD ${g}) por persona en ${YEAR}.`,
     howTo: 'Cómo reservar',
-    howToLine: `La hoja de tarifas, con las ${N} salidas, incluye las instrucciones para aplicar la tarifa.`,
+    howToLine: 'Si tienes acceso al sistema de reservas, haz la reserva y escríbenos a latamreservas@amawaterways.com con el número de reserva para que apliquemos la tarifa. Si lo prefieres, escríbenos directamente y nosotros hacemos la reserva por ti.',
     heroesHeading: (n) => `${['', 'Una salida', 'Dos salidas', 'Tres salidas', 'Cuatro salidas', 'Cinco salidas'][n]} para empezar`,
     button: `Ver las ${N} salidas`,
     pdfLine: `Hoja de tarifas en PDF, con las ${N} salidas y las condiciones. Uso exclusivo de agencias.`,
@@ -86,7 +87,7 @@ const UI = {
     tiers: base.tierLabels || { ventana: 'Janela', balcon_frances: 'Varanda Francesa', doble_balcon: 'Varanda Dupla' },
     extras: (t, g) => `Mais taxas (US$ ${t}) e gorjetas (US$ ${g}) por pessoa em ${YEAR}.`,
     howTo: 'Como reservar',
-    howToLine: `A tabela de tarifas, com as ${N} saídas, traz as instruções para aplicar a tarifa.`,
+    howToLine: 'Se você tem acesso ao sistema de reservas, faça a reserva e envie o número para latamreservas@amawaterways.com pedindo o ajuste da tarifa. Se preferir, é só nos escrever que fazemos a reserva por você.',
     heroesHeading: (n) => `${['', 'Uma saída', 'Duas saídas', 'Três saídas', 'Quatro saídas', 'Cinco saídas'][n]} para começar`,
     button: `Ver as ${N} saídas`,
     pdfLine: `Tabela de tarifas em PDF, com as ${N} saídas e as condições. Uso exclusivo de agências.`,
@@ -113,7 +114,7 @@ const UI = {
     tiers: base.tierLabels || { ventana: 'Window', balcon_frances: 'French Balcony', doble_balcon: 'Twin Balcony' },
     extras: (t, g) => `Plus taxes (USD ${t}) and gratuities (USD ${g}) per person in ${YEAR}.`,
     howTo: 'How to book',
-    howToLine: `The rate sheet, with all ${N} sailings, explains how to apply the fare.`,
+    howToLine: "If you have access to the booking system, make the reservation and email the booking number to latamreservas@amawaterways.com, asking us to apply the fare. Or simply write to us and we'll take care of the booking for you.",
     heroesHeading: (n) => `${['', 'One sailing', 'Two sailings', 'Three sailings', 'Four sailings', 'Five sailings'][n]} to start with`,
     button: `See all ${N} sailings`,
     pdfLine: `Rate sheet (PDF) with all ${N} sailings and the terms. For travel advisors only.`,
@@ -222,7 +223,7 @@ ${td('4px 40px 0 40px', '', `<table role="presentation" width="100%" cellpadding
 
 ${td('24px 40px 0 40px', '', `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:${C.ivory};"><tr><td style="padding:18px 20px;">
 <span style="${italicLabel(C.bassoon70)}">${esc(UI.howTo)}</span><br>
-<span style="font-family:${SANS};font-size:15px;line-height:23px;color:${C.bassoon};">${esc(UI.howToLine)}</span>
+<span style="font-family:${SANS};font-size:15px;line-height:23px;color:${C.bassoon};">${esc(UI.howToLine).replace(RES_EMAIL, `<a href="mailto:${RES_EMAIL}" style="color:${C.vivace};text-decoration:underline;">${RES_EMAIL}</a>`)}</span>
 </td></tr></table>`)}
 
 ${td('32px 40px 0 40px', italicLabel(C.bassoon70), esc(UI.heroesHeading(heroes.length)))}

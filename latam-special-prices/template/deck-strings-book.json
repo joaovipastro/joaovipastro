@@ -1,0 +1,143 @@
+{
+ "es": {
+  "title": "Tarifa fija LATAM 2027 · Europa, Colombia y Vietnam",
+  "footer": "Tarifa fija LATAM 2027 · {section}",
+  "cover": {
+   "eyebrow": "Tarifa fija LATAM · {n} salidas",
+   "headline": "Europa, Colombia<br>y el Mekong,<br>en 2027.",
+   "lead": "Siete noches a bordo, de {span}. Cuatro listas de tarifas, cada una con sus propias condiciones."
+  },
+  "lists": {
+   "eyebrow": "Las cuatro listas",
+   "headline": "Una tarifa fija, cuatro listas.",
+   "body": "Europa y la sección del AmaMagna y el AmaRudi van en una hoja de tarifas; Colombia y Vietnam, en otra. Cada lista tiene sus categorías, sus propinas y sus condiciones.",
+   "from": "desde",
+   "col": [
+    "Lista",
+    "Salidas",
+    "Fechas",
+    "Tarifa"
+   ]
+  },
+  "sectionOpener": "{n} salidas · {span}",
+  "priceFrom": "Desde {price} por persona en ocupación doble",
+  "magnaRegion": "AmaMagna y AmaRudi",
+  "colombiaRegion": "Colombia",
+  "vietnamRegion": "Vietnam",
+  "terms": "Términos y condiciones · {name}",
+  "excl": "No aplica a categorías Suite {x}.",
+  "july": {
+   "eyebrow": "Vacaciones de mitad de año",
+   "headline": "{n} salidas en julio.",
+   "body": "Para las vacaciones de invierno en el Cono Sur y las de mitad de año en toda la región, incluidas cuatro salidas del AmaMagna y el AmaRudi."
+  },
+  "closing": {
+   "headline": "Europa, Colombia<br>y el Mekong.",
+   "lead": "{n} salidas en 2027 · desde {price} por persona en ocupación doble."
+  },
+  "mapNote": "Mapa ilustrativo de la ruta.",
+  "places": {
+   "Barranquilla": "Barranquilla",
+   "Cartagena": "Cartagena",
+   "Mompox": "Mompox",
+   "SiemReap": "Siem Reap",
+   "PhnomPenh": "Phnom Penh",
+   "HCMC": "Ciudad Ho Chi Minh",
+   "KampongCham": "Kampong Cham"
+  }
+ },
+ "pt": {
+  "title": "Tarifa fixa LATAM 2027 · Europa, Colômbia e Vietnã",
+  "footer": "Tarifa fixa LATAM 2027 · {section}",
+  "cover": {
+   "eyebrow": "Tarifa fixa LATAM · {n} saídas",
+   "headline": "Europa, Colômbia<br>e o Mekong,<br>em 2027.",
+   "lead": "Sete noites a bordo, de {span}. Quatro listas de tarifas, cada uma com condições próprias."
+  },
+  "lists": {
+   "eyebrow": "As quatro listas",
+   "headline": "Uma tarifa fixa, quatro listas.",
+   "body": "A Europa e a seção do AmaMagna e do AmaRudi ficam em uma tabela de tarifas; a Colômbia e o Vietnã, em outra. Cada lista tem suas categorias, suas gorjetas e suas condições.",
+   "from": "a partir de",
+   "col": [
+    "Lista",
+    "Saídas",
+    "Datas",
+    "Tarifa"
+   ]
+  },
+  "sectionOpener": "{n} saídas · {span}",
+  "priceFrom": "A partir de {price} por pessoa em ocupação dupla",
+  "magnaRegion": "AmaMagna e AmaRudi",
+  "colombiaRegion": "Colômbia",
+  "vietnamRegion": "Vietnã",
+  "terms": "Termos e condições · {name}",
+  "excl": "Não se aplica às categorias Suíte {x}.",
+  "july": {
+   "eyebrow": "Férias de meio de ano",
+   "headline": "{n} saídas em julho.",
+   "body": "Para as férias de julho no Brasil e de meio de ano em toda a região, incluindo quatro saídas do AmaMagna e do AmaRudi."
+  },
+  "closing": {
+   "headline": "Europa, Colômbia<br>e o Mekong.",
+   "lead": "{n} saídas em 2027 · a partir de {price} por pessoa em ocupação dupla."
+  },
+  "mapNote": "Mapa ilustrativo da rota.",
+  "places": {
+   "Barranquilla": "Barranquilla",
+   "Cartagena": "Cartagena",
+   "Mompox": "Mompox",
+   "SiemReap": "Siem Reap",
+   "PhnomPenh": "Phnom Penh",
+   "HCMC": "Ho Chi Minh",
+   "KampongCham": "Kampong Cham"
+  }
+ },
+ "en": {
+  "title": "LATAM Fixed Fare 2027 · Europe, Colombia & Vietnam",
+  "footer": "LATAM Fixed Fare 2027 · {section}",
+  "cover": {
+   "eyebrow": "LATAM Fixed Fare · {n} sailings",
+   "headline": "Europe, Colombia<br>and the Mekong,<br>in 2027.",
+   "lead": "Seven nights on board, {span}. Four rate lists, each with its own terms."
+  },
+  "lists": {
+   "eyebrow": "The four lists",
+   "headline": "One fixed fare, four lists.",
+   "body": "Europe and the AmaMagna & AmaRudi section share one rate sheet; Colombia and Vietnam share another. Each list has its own cabin categories, gratuities and terms.",
+   "from": "from",
+   "col": [
+    "List",
+    "Sailings",
+    "Dates",
+    "Fare"
+   ]
+  },
+  "sectionOpener": "{n} sailings · {span}",
+  "priceFrom": "From {price} per person, double occupancy",
+  "magnaRegion": "AmaMagna & AmaRudi",
+  "colombiaRegion": "Colombia",
+  "vietnamRegion": "Vietnam",
+  "terms": "Terms and conditions · {name}",
+  "excl": "Not valid for Suite categories {x}.",
+  "july": {
+   "eyebrow": "Mid-year holidays",
+   "headline": "{n} sailings in July.",
+   "body": "For the Southern Cone winter break and mid-year holidays across the region, including four AmaMagna and AmaRudi sailings."
+  },
+  "closing": {
+   "headline": "Europe, Colombia<br>and the Mekong.",
+   "lead": "{n} sailings in 2027 · from {price} per person, double occupancy."
+  },
+  "mapNote": "Illustrative route map.",
+  "places": {
+   "Barranquilla": "Barranquilla",
+   "Cartagena": "Cartagena",
+   "Mompox": "Mompox",
+   "SiemReap": "Siem Reap",
+   "PhnomPenh": "Phnom Penh",
+   "HCMC": "Ho Chi Minh City",
+   "KampongCham": "Kampong Cham"
+  }
+ }
+}

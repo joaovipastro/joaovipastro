@@ -1,0 +1,69 @@
+/* Official palette — brand/amawaterways-brand.md */
+:root{--bassoon:#231A11;--vivace:#B34F3D;--ivory:#E8E6D8;--allegretto:#A48E7E;--soft:rgba(35,26,17,.62);--hair:rgba(164,142,126,.45)}
+@page{size:A4;margin:15mm 16mm 17mm}
+*{box-sizing:border-box}
+html,body{margin:0;color:var(--bassoon);font:400 7.6pt/1.3 Body,Helvetica,sans-serif;font-feature-settings:"tnum" 0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.top{display:flex;justify-content:space-between;align-items:flex-end;padding-bottom:2.6mm;border-bottom:.6pt solid var(--bassoon)}
+.wordmark{font:400 15pt/1 Display,Georgia,serif;color:var(--vivace);letter-spacing:-.01em}
+.logo{height:7.2mm;width:auto;display:block}
+.top .meta{font-size:7.2pt;color:var(--soft)}
+.hero{display:grid;grid-template-columns:1.3fr 1fr;gap:12mm;margin:6mm 0 0;align-items:end}
+.kicker{font:italic 400 10.5pt Display,Georgia,serif;color:var(--vivace);margin:0 0 2.5mm}
+h1{font:400 29pt/1.03 Display,Georgia,serif;letter-spacing:-.015em;margin:0}
+.lead{font-size:8.6pt;line-height:1.5;color:var(--soft);margin:4.5mm 0 0;max-width:88mm}
+.rates-h{font:italic 400 9.5pt Display,Georgia,serif;color:var(--soft);margin:0 0 1.5mm}
+.rate{display:flex;align-items:baseline;gap:2mm;padding:2mm 0;border-top:.5pt solid var(--hair)}
+.rate:first-of-type{border-top:.6pt solid var(--bassoon)}
+.rname{font:400 13pt/1 Display,Georgia,serif}
+.leader{flex:1;border-bottom:.6pt dotted var(--allegretto);transform:translateY(-1mm)}
+.rprice{font:400 15pt/1 Display,Georgia,serif;white-space:nowrap}
+.rprice small{font:400 7pt Body,sans-serif;color:var(--soft);margin-right:.6mm}
+.rprice em{font:italic 300 9pt Display,serif;color:var(--soft)}
+.extras{font-size:7.1pt;color:var(--soft);margin:2mm 0 0;padding-top:2mm;border-top:.5pt solid var(--hair)}
+.book{display:grid;grid-template-columns:42mm 1fr 1fr;gap:9mm;margin-top:6.5mm;padding-top:3.4mm;border-top:.6pt solid var(--bassoon)}
+.label{display:block;font:italic 400 9pt Display,Georgia,serif;color:var(--soft);margin-bottom:1.2mm}
+.code{font:400 16pt/1 Display,Georgia,serif;color:var(--vivace);letter-spacing:.01em}
+.book p{margin:0;font-size:7.8pt;line-height:1.45}
+.book .upd{margin-top:1.6mm;color:var(--soft);font-size:7pt}
+.sec{display:flex;justify-content:space-between;align-items:baseline;margin:7mm 0 0;padding-bottom:2mm}
+h2{font:400 19pt/1 Display,Georgia,serif;margin:0;letter-spacing:-.01em}
+.sec .sum{font-size:7.4pt;color:var(--soft)}
+table{width:100%;border-collapse:collapse;table-layout:fixed}
+thead th{font:400 6.9pt Body,sans-serif;color:var(--soft);text-align:left;padding:0 1.8mm 1.4mm 0;border-bottom:.6pt solid var(--bassoon)}
+td{padding:.36mm 1.8mm .36mm 0;border-top:.4pt solid var(--hair);vertical-align:baseline}
+tr.first td{border-top:.6pt solid var(--bassoon);padding-top:1.1mm}
+tbody tr:first-child.first td{border-top:0}
+td.month{border-top:0!important;vertical-align:top;padding-top:1.4mm}
+tr.first td.month{border-top:.6pt solid var(--bassoon)!important}
+tbody tr:first-child.first td.month{border-top:0!important}
+td.month{position:relative}
+.mlabel{position:absolute;left:0;top:1.1mm;width:24mm}
+.mname{display:block;font:400 11.5pt/1.05 Display,Georgia,serif}
+.mcount{display:block;font-size:6.6pt;color:var(--soft);margin-top:.6mm}
+tr{break-inside:avoid}
+.dates{white-space:nowrap}
+.ship{font-weight:400;letter-spacing:.005em}
+.itin{font:400 8.1pt/1.2 Display,Georgia,serif}
+.route{color:var(--soft)}
+.note{font:italic 400 8pt Display,Georgia,serif;color:var(--vivace);white-space:nowrap}
+.num{text-align:right;font-feature-settings:"tnum" 1;white-space:nowrap}
+.notice{break-inside:avoid;margin-top:5.5mm;padding:3mm 0 3.3mm;border-top:.8pt solid var(--vivace);border-bottom:.8pt solid var(--vivace);display:grid;grid-template-columns:52mm 1fr;gap:8mm;align-items:baseline;color:var(--vivace)}
+.notice .nh{margin:0;font:italic 400 15pt/1.12 Display,Georgia,serif}
+.notice.one{display:block;padding:2.4mm 0 2.6mm}
+.notice.one .nt{font-size:12pt;line-height:1.2;white-space:nowrap;text-align:center}
+.notice .nt{margin:0;font:italic 400 10.6pt/1.42 Display,Georgia,serif}
+.terms{break-inside:avoid;margin-top:3.6mm;padding-top:2.2mm;border-top:.6pt solid var(--bassoon)}
+.terms h2{font-size:13pt;margin-bottom:2mm}
+.tcols{display:grid;grid-template-columns:1fr 1.35fr;gap:9mm;font-size:7.1pt;line-height:1.38}
+.facts{display:grid;grid-template-columns:24mm 1fr;gap:.8mm 3mm;margin:0}
+.facts dt{font:italic 400 8pt Display,Georgia,serif;color:var(--soft)}
+.facts dd{margin:0}
+.conds{columns:2;column-gap:7mm;margin:0;padding:0;list-style:none}
+.conds li{break-inside:avoid;margin:0 0 .8mm}
+/* Multi-section sheets (Dec 2026): each product after the first starts on a new page with its own masthead */
+.product.next{break-before:page}
+.rate.sline{display:block;padding:2mm 0}
+.rate.sline .rname{display:block;margin-bottom:1mm}
+.rate .stext{display:block;font-size:7.6pt;line-height:1.4;color:var(--soft)}
+.terms h2{white-space:nowrap}
+.bookend{break-inside:avoid}.bookend .book{margin-top:7mm}

@@ -1,5 +1,5 @@
 // Builds the monthly advisor email (HTML + plain text + preview PNG) from clean data.
-// Usage (from latam-special-prices/): node scripts/build-email.mjs <YYYY-MM> <es|pt>
+// Usage (from latam-special-prices/): node scripts/build-email.mjs <YYYY-MM> <es|pt|en>
 //
 // Reads data/<month>/sailings.json and data/<month>/copy.json (campaign.<lang>.email,
 // campaign.heroSourceRows, offer tiers/taxes/gratuities) and writes
@@ -16,8 +16,8 @@ import { createRequire } from 'node:module';
 const { chromium } = createRequire(import.meta.url)('playwright');
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const [month, lang = 'es'] = process.argv.slice(2);
-if (!month || !['es', 'pt'].includes(lang)) {
-  console.error('Usage: node scripts/build-email.mjs <YYYY-MM> <es|pt>');
+if (!month || !['es', 'pt', 'en'].includes(lang)) {
+  console.error('Usage: node scripts/build-email.mjs <YYYY-MM> <es|pt|en>');
   process.exit(1);
 }
 
@@ -96,6 +96,33 @@ const UI = {
     unsub: 'Cancelar inscrição',
     mon: ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'],
   },
+  en: {
+    htmlLang: 'en', cur: 'USD', locale: 'en-US',
+    title: base.title || 'LATAM Promotional Fare',
+    kicker: base.kicker || 'Best category available',
+    headline: base.headline || `One fixed fare for Europe in ${YEAR}.`,
+    ratesHeading: `${base.ratesHeading || 'Fare per person'}, ${N} sailings`,
+    tiers: base.tierLabels || { ventana: 'Window', balcon_frances: 'French Balcony', doble_balcon: 'Twin Balcony' },
+    extras: (t, g) => `Plus taxes (USD ${t}) and gratuities (USD ${g}) per person in ${YEAR}.`,
+    howTo: 'How to book',
+    howToLine: `The rate sheet, with all ${N} sailings, explains how to apply the fare.`,
+    heroesHeading: (n) => `${['', 'One sailing', 'Two sailings', 'Three sailings', 'Four sailings', 'Five sailings'][n]} to start with`,
+    button: `See all ${N} sailings`,
+    pdfLine: `Rate sheet (PDF) with all ${N} sailings and the terms. For travel advisors only.`,
+    txtPdf: `See all ${N} sailings (PDF)`,
+    terms: (o) => [
+      o.commission === 'standard' ? 'Standard commission.' : null,
+      `FIT: ${o.fit ? 'yes' : 'no'}; groups: ${o.groups ? 'yes' : 'no'}.`,
+      `Single occupancy: ${o.singleSupplementPct}% supplement.`,
+      'Not valid for Suite categories AA and above.',
+      'Not combinable with groups or other promotions.',
+      base.validity || 'No booking deadline. The fare holds while availability lasts and may change or be withdrawn without notice.',
+      'Full terms on the rate sheet.',
+    ].filter(Boolean).join(' '),
+    footer: 'You receive this email as a travel advisor in the AmaWaterways network in Latin America.',
+    unsub: 'Unsubscribe',
+    mon: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+  },
 }[lang];
 
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -132,7 +159,8 @@ const tierRows = tiers.map((t, i) => {
 
 const heroRows = heroes.map((s, i) => {
   const bt = i === 0 ? '' : `border-top:1px solid ${C.ivory};`;
-  const tag = s.notes ? `<br><span style="font-family:${SERIF};font-style:italic;font-size:14px;color:${C.vivace};">${esc(s.notes)}</span>` : '';
+  const note = (n) => (lang === 'en' && n === 'Semana Santa' ? 'Holy Week' : n);
+  const tag = s.notes ? `<br><span style="font-family:${SERIF};font-style:italic;font-size:14px;color:${C.vivace};">${esc(note(s.notes))}</span>` : '';
   return `<tr><td valign="top" width="120" class="stack sd" style="padding:16px 12px 16px 0;${bt}font-family:${SERIF};font-size:17px;line-height:22px;color:${C.bassoon};white-space:nowrap;">${dm(s.departure)} – ${dm(s.return)}<br><span style="font-family:${SANS};font-size:13px;color:${C.bassoon70};">${ymd(s.departure)[0]}</span></td>
 <td valign="top" class="stack si" style="padding:16px 0;${bt}"><span style="font-family:${SERIF};font-size:18px;line-height:24px;color:${C.bassoon};">${esc(s.itinerary)}</span><br><span style="font-family:${SANS};font-size:14px;line-height:21px;color:${C.bassoon70};">${esc(s.ship)} · ${esc(s.embark)} – ${esc(s.disembark)}</span>${tag}</td></tr>`;
 }).join('\n');
@@ -233,7 +261,7 @@ const txt = [
   UI.heroesHeading(heroes.length),
   '',
   ...heroes.flatMap((s) => [
-    `${dm(s.departure)} – ${dm(s.return)} ${ymd(s.departure)[0]}: ${s.itinerary}${s.notes ? ` (${s.notes})` : ''}`,
+    `${dm(s.departure)} – ${dm(s.return)} ${ymd(s.departure)[0]}: ${s.itinerary}${s.notes ? ` (${lang === 'en' && s.notes === 'Semana Santa' ? 'Holy Week' : s.notes})` : ''}`,
     `  ${s.ship} · ${s.embark} – ${s.disembark}`,
   ]),
   '',

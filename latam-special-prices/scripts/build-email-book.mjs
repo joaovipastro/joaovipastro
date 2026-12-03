@@ -8,7 +8,7 @@
 // Rules baked in: no promo code and no "BCA" anywhere (the build fails if either
 // appears), table layout with inline CSS, 600px max, Georgia/Arial fallbacks,
 // colours only from brand/amawaterways-brand.md. Nothing is sent.
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, copyFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
@@ -24,6 +24,7 @@ if (!month || !set || !['es', 'pt', 'en'].includes(lang)) {
 
 const DATA = join(ROOT, 'data', month);
 const OUT = join(ROOT, 'output', month, 'email', set);
+const LOGO = 'amawaterways-logo.png';
 const book = JSON.parse(readFileSync(join(DATA, 'products.json'), 'utf8'));
 const copyAll = JSON.parse(readFileSync(join(DATA, 'copy.json'), 'utf8'));
 const cl = copyAll[lang];
@@ -207,8 +208,8 @@ const html = `<!DOCTYPE html>
 <!--[if mso]><table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0"><tr><td><![endif]-->
 <table role="presentation" class="wrap" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;background-color:${C.white};">
 
-${td('32px 40px 0 40px', `font-family:${SERIF};font-size:26px;line-height:30px;color:${C.vivace};`, 'AmaWaterways')}
-${td('4px 40px 0 40px', italicLabel(C.bassoon70), esc(UI.title))}
+${td('32px 40px 0 40px', 'font-size:0;line-height:0;', `<img src="${LOGO}" width="240" height="32" alt="AmaWaterways" style="display:block;width:240px;height:32px;border:0;outline:none;text-decoration:none;">`)}
+${td('14px 40px 0 40px', italicLabel(C.bassoon70), esc(UI.title))}
 
 ${td('28px 40px 0 40px', '', `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td style="border-top:1px solid ${C.bassoon};font-size:0;line-height:0;">&nbsp;</td></tr></table>`)}
 
@@ -297,10 +298,12 @@ for (const [name, body] of [['html', html], ['txt', txt], ['subjects/preheader',
   if (/\bBCA\b/.test(body)) throw new Error(`Forbidden "BCA" in email ${name}`);
 }
 
+// Logo travels beside the HTML; upload it with the email in the sending tool.
 // ---- Write + preview ----------------------------------------------------
 mkdirSync(OUT, { recursive: true });
 const htmlPath = join(OUT, `email-${lang}.html`);
 writeFileSync(htmlPath, html);
+copyFileSync(join(ROOT, 'template', 'assets', 'amawaterways-logo-email.png'), join(OUT, LOGO));
 writeFileSync(join(OUT, `email-${lang}.txt`), txt);
 
 const browser = await chromium.launch();

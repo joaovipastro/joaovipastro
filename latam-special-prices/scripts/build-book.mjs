@@ -79,7 +79,7 @@ function section(id, i) {
   const rates = p.tiers.map((t) => `<div class="rate"><span class="rname">${esc(c.tierLabels[t.key])}</span><span class="leader"></span><span class="rprice"><small>USD</small> ${num(t.price)}</span></div>`).join('')
     + (c.suiteLine ? `<div class="rate sline"><span class="rname">${esc(c.suiteLine[0])}</span><span class="stext">${esc(c.suiteLine[1])}</span></div>` : '');
   const terms = [...copy.termsCommon];
-  if (p.excludedSuites) terms.splice(terms.length - 1, 0, copy.suiteExcl.replace('{x}', p.excludedSuites));
+  if (p.excludedSuites) terms.splice(terms.length - 1, 0, (p.excludeAllSuites ? copy.suiteExclAll : copy.suiteExcl).replace('{x}', p.excludedSuites));
   return `<div class="product${i ? ' next' : ''}">
 ${i ? `<div class="top">${`<img class="logo" src="${logoSrc}" alt="AmaWaterways">`}<span class="meta">${esc(doc.title)} · ${esc(data.code)}</span></div>` : ''}
 <section class="hero">

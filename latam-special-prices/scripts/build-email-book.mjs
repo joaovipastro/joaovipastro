@@ -69,7 +69,7 @@ const UI = {
       o.commission === 'standard' ? 'Comisión estándar.' : null,
       `FIT: ${o.fit ? 'sí' : 'no'}; grupos: ${o.groups ? 'sí' : 'no'}.`,
       `Ocupación sencilla: suplemento del ${o.singleSupplementPct}%.`,
-      'No aplica a categorías Suite AA+.',
+      'No aplica a categorías Suite ni a la categoría AA+.',
       'No combinable con grupos ni con otras promociones.',
       base.validity || 'Sin fecha límite de reserva. La tarifa se mantiene mientras haya disponibilidad y puede cambiar o retirarse sin previo aviso.',
       'Condiciones completas en la hoja de tarifas.',
@@ -96,7 +96,7 @@ const UI = {
       o.commission === 'standard' ? 'Comissão padrão.' : null,
       `FIT: ${o.fit ? 'sim' : 'não'}; grupos: ${o.groups ? 'sim' : 'não'}.`,
       `Ocupação individual: suplemento de ${o.singleSupplementPct}%.`,
-      'Não se aplica às categorias Suite AA+.',
+      'Não se aplica às categorias Suíte nem à categoria AA+.',
       'Não combinável com grupos nem com outras promoções.',
       base.validity || 'Sem prazo final para reservar. A tarifa vale enquanto houver disponibilidade e pode mudar ou ser retirada sem aviso prévio.',
       'Condições completas na tabela de tarifas.',
@@ -149,12 +149,17 @@ const heroes = copyAll.campaign.heroes[set].map(([pid, ship, dep]) => {
 const groups = pids.map((id) => ({ id, name: cl.products[id].name, extras: cl.products[id].extrasLine.split(/(?<=\.)\s+/)[0], suite: cl.products[id].suiteLine,
   tiers: book.products[id].tiers.map((t) => ({ label: cl.products[id].tierLabels[t.key], price: t.price })) }));
 const extrasLine = '';
-const excl = pids.filter((id) => book.products[id].excludedSuites).map((id) => `Suite ${book.products[id].excludedSuites} (${cl.products[id].name})`);
-const AND = { es: ' ni ', pt: ' nem ', en: ' or ' }[lang];
+const NV = { es: 'no aplica', pt: 'não se aplica', en: 'not valid for' }[lang];
+const SU = { es: 'a Suite', pt: 'à Suíte', en: 'Suite' }[lang];
+const ALLS = { es: 'a suites ni a la categoría', pt: 'às suítes nem à categoria', en: 'suites or category' }[lang];
+const exclText = pids.filter((id) => book.products[id].excludedSuites).map((id) => {
+  const q = book.products[id];
+  return `${cl.products[id].name}: ${NV} ${q.excludeAllSuites ? `${ALLS} ${q.excludedSuites}` : `${SU} ${q.excludedSuites}`}.`;
+}).join(' ');
 const termsLine = {
-  es: `Comisión estándar. FIT: sí; grupos: no. Ocupación sencilla: suplemento del 50%. ${excl.length ? `No aplica a ${excl.join(AND)}. ` : ''}Propinas distintas según el destino. No combinable con grupos ni con otras promociones. ${cl.validity} Condiciones completas en la hoja de tarifas.`,
-  pt: `Comissão padrão. FIT: sim; grupos: não. Ocupação individual: suplemento de 50%. ${excl.length ? `Não se aplica a ${excl.join(AND)}. ` : ''}Gorjetas diferentes conforme o destino. Não combinável com grupos nem com outras promoções. ${cl.validity} Condições completas na tabela de tarifas.`,
-  en: `Standard commission. FIT: yes; groups: no. Single occupancy: 50% supplement. ${excl.length ? `Not valid for ${excl.join(AND)}. ` : ''}Gratuities differ by destination. Not combinable with groups or other promotions. ${cl.validity} Full terms on the rate sheet.`,
+  es: `Comisión estándar. FIT: sí; grupos: no. Ocupación sencilla: suplemento del 50%. ${exclText ? exclText + ' ' : ''}Propinas distintas según el destino. No combinable con grupos ni con otras promociones. ${cl.validity} Condiciones completas en la hoja de tarifas.`,
+  pt: `Comissão padrão. FIT: sim; grupos: não. Ocupação individual: suplemento de 50%. ${exclText ? exclText + ' ' : ''}Gorjetas diferentes conforme o destino. Não combinável com grupos nem com outras promoções. ${cl.validity} Condições completas na tabela de tarifas.`,
+  en: `Standard commission. FIT: yes; groups: no. Single occupancy: 50% supplement. ${exclText ? exclText + ' ' : ''}Gratuities differ by destination. Not combinable with groups or other promotions. ${cl.validity} Full terms on the rate sheet.`,
 }[lang];
 
 // ---- HTML ---------------------------------------------------------------

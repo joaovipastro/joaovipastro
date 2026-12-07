@@ -264,7 +264,7 @@ add('reservar', section('reservar', 'slide ivory', `<p class="eyebrow">${esc(T.b
 <div class="step"><p class="step-n">2</p><p class="body">${T.book.step2}</p></div></div>${footer()}`));
 for (const id of Object.keys(P)) {
   const p = P[id];
-  const terms = [...cl.termsCommon]; if (p.excludedSuites) terms.splice(terms.length - 1, 0, f(B.excl, { x: p.excludedSuites }));
+  const terms = [...cl.termsCommon]; if (p.excludedSuites) terms.splice(terms.length - 1, 0, f(p.excludeAllSuites ? B.exclAll : B.excl, { x: p.excludedSuites }));
   add(`terms-${id}`, section(`terms-${id}`, 'slide ivory', `<p class="eyebrow">${esc(f(B.terms, { name: pc(id).name }))}</p>
 <div class="two terms"><div class="col"><p class="small">${esc(pc(id).extrasLine)}</p>${pc(id).suiteLine ? `<p class="small"><i>${esc(pc(id).suiteLine[0])}.</i> ${esc(pc(id).suiteLine[1])}</p>` : ''}${cl.facts.map(([k, v]) => `<p class="small"><i>${esc(k)}.</i> ${esc(cap(v.replace(/^BCA \(Best Category Available\):\s*/, '')))}</p>`).join('')}</div>
 <div class="col">${terms.map((t) => `<p class="small">${esc(t)}</p>`).join('')}<p class="small">${esc(cl.validity)}</p></div></div>${footer()}`));

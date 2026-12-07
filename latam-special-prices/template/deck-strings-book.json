@@ -44,7 +44,8 @@
    "PhnomPenh": "Phnom Penh",
    "HCMC": "Ciudad Ho Chi Minh",
    "KampongCham": "Kampong Cham"
-  }
+  },
+  "exclAll": "No aplica a categorías Suite ni a la categoría {x}."
  },
  "pt": {
   "title": "Tarifa fixa LATAM 2027 · Europa, Colômbia e Vietnã",
@@ -91,7 +92,8 @@
    "PhnomPenh": "Phnom Penh",
    "HCMC": "Ho Chi Minh",
    "KampongCham": "Kampong Cham"
-  }
+  },
+  "exclAll": "Não se aplica às categorias Suíte nem à categoria {x}."
  },
  "en": {
   "title": "LATAM Fixed Fare 2027 · Europe, Colombia & Vietnam",
@@ -138,6 +140,7 @@
    "PhnomPenh": "Phnom Penh",
    "HCMC": "Ho Chi Minh City",
    "KampongCham": "Kampong Cham"
-  }
+  },
+  "exclAll": "Not valid for Suite categories or for category {x}."
  }
 }

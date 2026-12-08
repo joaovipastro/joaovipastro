@@ -19,6 +19,8 @@ const copyAll = JSON.parse(readFileSync(join(ROOT, 'data', month, 'copy.json'), 
 const cl = copyAll[lang];
 const T = JSON.parse(readFileSync(join(ROOT, 'template', 'deck-strings.json'), 'utf8'))[lang];
 const B = JSON.parse(readFileSync(join(ROOT, 'template', 'deck-strings-book.json'), 'utf8'))[lang];
+// Portrait-ish official maps: keep the cruise route in frame when cropped to the slide's band.
+const MAP_POS = { 'Magic of Colombia': 'center 30%', 'Wonders of Colombia': 'center 30%', 'Riches of the Mekong': 'center 88%', 'Charms of the Mekong': 'center 88%' };
 const MAPS = JSON.parse(readFileSync(join(ROOT, 'template', 'route-maps-local.json'), 'utf8'));
 const f = (tpl, v = {}) => tpl.replace(/\{(\w+)\}/g, (_, k) => (k in v ? v[k] : `{${k}}`));
 const plural = (n, pair) => `${n} ${n === 1 ? pair[0] : pair[1]}`;
@@ -182,7 +184,7 @@ function itinSlides(id, title, rows) {
     const r = rows.filter((s) => s.itinerary === it);
     const dirs = [...new Set(r.map((s) => `${portName(s.embark)} – ${portName(s.disembark)}`))];
     let mapEl;
-    if (MAPS[it] && existsSync(join(ROOT, 'template', 'maps', MAPS[it]))) mapEl = `<img class="route-map" src="${fileUrl(join(ROOT, 'template', 'maps', MAPS[it]))}" alt="${esc(f(T.routeMapAlt, { name: it }))}">`;
+    if (MAPS[it] && existsSync(join(ROOT, 'template', 'maps', MAPS[it]))) mapEl = `<img class="route-map" style="object-position:${MAP_POS[it] || 'center'}" src="${fileUrl(join(ROOT, 'template', 'maps', MAPS[it]))}" alt="${esc(f(T.routeMapAlt, { name: it }))}">`;
     else if (drawn[it]) { missingMaps.push(it); mapEl = `<div class="mapwrap">${map({ w: 1000, h: 457, pad: 60, ...drawn[it] })}<p class="mapnote">${esc(B.mapNote)}</p></div>`; }
     else throw new Error('No map for ' + it);
     const sid = `i-${id}-${slug(it)}`;

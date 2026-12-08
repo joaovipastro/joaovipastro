@@ -154,6 +154,35 @@ const listJoin = (a) => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + 
 const year = book.products[pids[0]].extras.year;
 const gratList = listJoin(pids.map((id) => `${L.money(book.products[id].extras.gratuities)} ${{ es: 'en', pt: 'em', en: 'on' }[lang]} ${copy.products[id].name}`));
 const taxes = book.products[pids[0]].extras.taxes;
+
+// ---- Route maps (Dec 2026: the cards lead with the official AmaWaterways route maps) ----
+// Official maps live in git-ignored template/maps (route-maps-local.json). Routes still
+// without one use the illustrative map drawn for the partner deck, screenshotted from
+// output/<month>/deck-book/<lang>/ (run build-deck-book.mjs first), and say so on the card.
+const MAPS = JSON.parse(readFileSync(join(ROOT, 'template', 'route-maps-local.json'), 'utf8'));
+const MAP_POS = { 'Magic of Colombia': 'center 28%', 'Wonders of Colombia': 'center 28%', 'Riches of the Mekong': 'center 86%', 'Charms of the Mekong': 'center 86%' };
+const MAP_NOTE = { es: 'Mapa ilustrativo', pt: 'Mapa ilustrativo', en: 'Illustrative map' }[lang];
+const MAPCACHE = join(ROOT, 'output', month, 'social', '_maps', lang);
+const slug = (x) => x.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const mapFor = (it) => {
+  const off = MAPS[it] && join(ROOT, 'template', 'maps', MAPS[it]);
+  if (off && existsSync(off)) return { file: off, official: true };
+  return { file: join(MAPCACHE, slug(it) + '.png'), official: false };
+};
+const mime = (f) => f.endsWith('.png') ? 'image/png' : 'image/jpeg';
+let EMBED = true;
+const mapImg = (it, w, h, extra = '') => {
+  const m = mapFor(it);
+  const src = EMBED ? `data:${mime(m.file)};base64,${readFileSync(m.file).toString('base64')}` : relative(SRC, m.file);
+  return `<div style="position:relative;width:${w}px;height:${h}px;flex:none;overflow:hidden;background:#F5F5F5;${extra}">
+    <img src="${src}" alt="${it}" style="width:100%;height:100%;object-fit:cover;object-position:${m.official ? (MAP_POS[it] || 'center') : 'center'};display:block">
+    ${m.official ? '' : `<span style="position:absolute;right:14px;bottom:10px;font-family:'PP Neue Montreal';font-size:18px;color:rgba(35,26,17,.6)">${MAP_NOTE}</span>`}
+  </div>`;
+};
+const itinSailings = (it) => sailings.filter((x) => x.itinerary === it);
+const NAME = { ...JSON.parse(readFileSync(join(ROOT, 'template', 'deck-strings.json'), 'utf8'))[lang].places, ...JSON.parse(readFileSync(join(ROOT, 'template', 'deck-strings-book.json'), 'utf8'))[lang].places };
+const PORT = { 'Nuremberg': 'Nuremberg', 'Luxembourg': 'Luxembourg', 'Le Havre': 'LeHavre', 'Saint-Jean-de-Losne': 'SJdL', 'Vega Terron': 'VegaTerron', 'Siem Reap': 'SiemReap', 'Ho Chi Minh City': 'HCMC' };
+const PLACE = (p) => NAME[PORT[p] || p] || (copy.places || {})[p] || p;
 // ---- Shared CSS -------------------------------------------------------------
 const baseCss = (w, h) => `
 *{margin:0;padding:0;box-sizing:border-box}
@@ -194,23 +223,30 @@ const PAD = 96;
 
 function heroCard({ s, c }, ground) {
   const t = themeOf(ground);
-  const long = c.headline.length > 34; // long headlines get more room, short ones keep the approved layout
   const D = d(s.departure);
-  return `<div class="card" style="background:${t.bg};color:${t.fg};padding:${PAD}px ${PAD}px ${PAD - 8}px">
+  const all = itinSailings(s.itinerary);
+  const f0 = d(all[0].departure), f1 = d(all.at(-1).departure);
+  const span = f0.m === f1.m ? cap(L.months[f0.m]) : `${cap(L.months[f0.m])} – ${L.months[f1.m]}`;
+  const more = { es: (n) => `${n} salidas de este itinerario · ${span} ${f1.y}`, pt: (n) => `${n} saídas deste roteiro · ${span} ${f1.y}`, en: (n) => `${n} sailings of this itinerary · ${span} ${f1.y}` }[lang];
+  const one = { es: `Salida única · ${cap(L.months[f0.m])} ${f0.y}`, pt: `Saída única · ${cap(L.months[f0.m])} ${f0.y}`, en: `One sailing only · ${cap(L.months[f0.m])} ${f0.y}` }[lang];
+  const P = 84;
+  return `<div class="card" style="background:${t.bg};color:${t.fg};padding:${P}px ${P}px ${P - 12}px">
   <div class="top">${logo(t.fg)}<span class="kicker" style="color:${t.accent}">${cap(L.months[D.m])} ${D.y}</span></div>
-  <div style="margin-top:${long ? 120 : 170}px;margin-bottom:56px">
-    <h1 style="font-size:${long ? 108 : 118}px;line-height:1.0;max-width:860px">${nb(c.headline)}</h1>
-    <p class="line" style="margin-top:${long ? 38 : 44}px;font-size:34px;line-height:1.38;max-width:800px;color:${t.soft}">${nb(c.line)}</p>
+  <div style="margin-top:44px">${mapImg(s.itinerary, 1080 - 2 * P, 500)}</div>
+  <div style="margin-top:44px">
+    <h1 style="font-size:${c.headline.length > 40 ? 70 : c.headline.length > 34 ? 76 : 86}px;line-height:1.02;max-width:912px">${nb(c.headline)}</h1>
+    <p style="margin-top:20px;font-family:'GT Alpina';font-size:36px;line-height:1.2">${PLACE(s.embark)} <span style="color:${t.accent}">→</span> ${PLACE(s.disembark)}</p>
+    <p class="it" style="margin-top:10px;font-size:26px;color:${t.soft}">${all.length > 1 ? more(all.length) : one}</p>
   </div>
   <div style="margin-top:auto">
     <div class="rule" style="background:${t.hair}"></div>
-    <div style="display:flex;gap:64px;padding:30px 0 34px">
-      <div><div class="it" style="font-size:26px;color:${t.soft}">${L.ship}</div><div class="alp" style="font-size:42px;margin-top:10px">${s.ship}</div></div>
-      <div><div class="it" style="font-size:26px;color:${t.soft}">${L.dates} · ${L.nights(s.nights)}</div><div class="alp" style="font-size:42px;margin-top:10px">${dateRange(s.departure, s.return)}</div></div>
+    <div style="display:flex;gap:56px;padding:22px 0 24px">
+      <div><div class="it" style="font-size:24px;color:${t.soft}">${L.ship}</div><div class="alp" style="font-size:36px;margin-top:6px">${s.ship}</div></div>
+      <div><div class="it" style="font-size:24px;color:${t.soft}">${L.dates} · ${L.nights(s.nights)}</div><div class="alp" style="font-size:36px;margin-top:6px">${dateRange(s.departure, s.return)}</div></div>
     </div>
     <div class="rule" style="background:${t.hair}"></div>
-    <div class="price" style="margin-top:40px"><span class="from" style="color:${t.accent}">${L.from}</span><span class="amt">${L.money(minPrice(s))}</span><span class="pp" style="color:${t.soft}">${L.perPerson}</span></div>
-    <p class="small" style="margin-top:22px;color:${t.soft}">${L.small}</p>
+    <div class="price" style="margin-top:26px"><span class="from" style="color:${t.accent}">${L.from}</span><span class="amt" style="font-size:88px">${L.money(minPrice(s))}</span><span class="pp" style="color:${t.soft}">${L.perPerson}</span></div>
+    <p class="small" style="margin-top:14px;color:${t.soft}">${L.small}</p>
   </div>
 </div>`;
 }
@@ -268,20 +304,20 @@ function story() {
   const t = themeOf('riverbed');
   const rows = heroes.map(({ s, c }) => {
     const D = d(s.departure);
-    return `<div style="display:grid;grid-template-columns:140px 1fr;align-items:baseline;padding:28px 0;border-top:1px solid ${t.hair}">
-      <span class="it" style="font-size:32px;color:${t.soft}">${cap(L.mon[D.m])}</span>
-      <div><div class="alp" style="font-size:44px;line-height:1.08;text-wrap:balance">${nb(c.headline)}</div>
-      <div style="font-size:27px;margin-top:12px;color:${t.soft}">${s.ship} · ${dateRange(s.departure, s.return, true)}</div></div>
+    return `<div style="display:flex;gap:32px;align-items:center;padding:24px 0;border-top:1px solid ${t.hair}">
+      ${mapImg(s.itinerary, 300, 190)}
+      <div><span class="it" style="font-size:28px;color:${t.soft}">${cap(L.months[D.m])}</span>
+      <div class="alp" style="font-size:40px;line-height:1.08;margin-top:6px;text-wrap:balance">${nb(c.headline)}</div>
+      <div style="font-size:26px;margin-top:10px;color:${t.soft}">${s.ship} · ${dateRange(s.departure, s.return, true)}</div></div>
     </div>`;
   }).join('');
-  return `<div class="card" style="background:${t.bg};color:${t.fg};padding:200px ${PAD}px 240px">
+  return `<div class="card" style="background:${t.bg};color:${t.fg};padding:170px ${PAD}px 220px">
   <div class="top">${logo(t.fg)}</div>
-  <h1 style="margin-top:84px;font-size:108px;line-height:1.0;max-width:888px">${nb(camp.opening.headline).replace(/, /g, ',<br>')}</h1>
-  <p class="line" style="margin-top:44px;font-size:36px;line-height:1.35;max-width:780px;color:${t.soft}">${nb(camp.opening.line)}</p>
-  <div style="margin-top:auto;padding-top:72px">${rows}<div style="border-top:1px solid ${t.hair}"></div></div>
-  <div class="price" style="margin-top:48px"><span class="from">${L.from}</span><span class="amt" style="font-size:96px">${L.money(fromAll)}</span><span class="pp" style="color:${t.soft}">${L.perPerson}</span></div>
-  <p class="small" style="margin-top:20px;color:${t.soft}">${L.small}</p>
-  <p class="it" style="margin-top:40px;font-size:44px">${L.agent}</p>
+  <h1 style="margin-top:64px;font-size:96px;line-height:1.0;max-width:888px">${nb(camp.opening.headline).replace(/, /g, ',<br>')}</h1>
+  <div style="margin-top:auto;padding-top:48px">${rows}<div style="border-top:1px solid ${t.hair}"></div></div>
+  <div class="price" style="margin-top:40px"><span class="from">${L.from}</span><span class="amt" style="font-size:92px">${L.money(fromAll)}</span><span class="pp" style="color:${t.soft}">${L.perPerson}</span></div>
+  <p class="small" style="margin-top:16px;color:${t.soft}">${L.small}</p>
+  <p class="it" style="margin-top:32px;font-size:42px">${L.agent}</p>
 </div>`;
 }
 
@@ -293,18 +329,41 @@ function square() {
   const head = set === 'europe' ? copy.products.europe.headline : camp.opening.headline;
   const many = groups.length > 1;
   const nrows = groups.reduce((a, g) => a + g.tiers.length, 0);
-  const rows = groups.map((g) => `${many ? `<div class="it" style="font-size:26px;color:${t.accent};margin-top:${g === groups[0] ? 0 : 14}px">${g.name}</div>` : ''}
+  const rows = groups.map((g) => `${many ? `<div class="it" style="font-size:24px;color:${t.accent};margin-top:${g === groups[0] ? 0 : 10}px">${g.name}</div>` : ''}
     ${g.tiers.map((x) => `<div class="leaders"><span class="alp">${x.label}</span><span class="dots" style="color:${t.dots}"></span><span class="alp">${L.money(x.price)}</span></div>`).join('')}`).join('');
-  return `<div class="card" style="background:${t.bg};color:${t.fg};padding:80px ${PAD}px 72px">
+  const bandIts = [...new Set(pids.map((id) => (heroes.find((h) => h.s.product === id) || { s: sailings.find((x) => x.product === id) }).s.itinerary))];
+  const bw = Math.floor((1080 - 2 * PAD - (bandIts.length - 1) * 16) / bandIts.length);
+  const band = `<div style="display:flex;gap:16px;margin-top:30px">${bandIts.map((it) => mapImg(it, bw, 290)).join('')}</div>`;
+  return `<div class="card" style="background:${t.bg};color:${t.fg};padding:64px ${PAD}px 56px">
   <div class="top">${logo(t.fg)}<span class="kicker" style="color:${t.accent}">${copy.products.europe.kicker}</span></div>
-  <h1 style="margin-top:56px;font-size:78px;line-height:1.0;max-width:860px">${nb(head)}</h1>
-  <p class="line" style="margin-top:22px;font-size:28px;line-height:1.35;color:${t.soft}">${cap(L.sailings(sailings.length, nightsAll || 7))}, ${span}.</p>
-  <div style="margin-top:auto;display:flex;flex-direction:column;gap:${nrows <= 4 ? 16 : 8}px;font-size:${nrows <= 4 ? 40 : 32}px">${rows}</div>
-  <p class="small" style="margin-top:22px;color:${t.soft}">${L.small}</p>
+  <h1 style="margin-top:36px;font-size:${nrows > 4 ? 60 : 70}px;line-height:1.0;max-width:888px">${nb(head)}</h1>
+  <p class="line" style="margin-top:14px;font-size:26px;line-height:1.3;color:${t.soft}">${cap(L.sailings(sailings.length, nightsAll || 7))}, ${span}.</p>
+  ${band}
+  <div style="margin-top:auto;display:flex;flex-direction:column;gap:${nrows <= 4 ? 12 : 6}px;font-size:${nrows <= 4 ? 36 : 31}px">${rows}</div>
+  <p class="small" style="margin-top:16px;color:${t.soft}">${L.small}</p>
 </div>`;
 }
 
 // ---- Build ------------------------------------------------------------------------
+const browser = await chromium.launch();
+// Cache illustrative maps for routes without an official one (drawn by the deck build).
+{
+  const need = [...new Set(sailings.map((x) => x.itinerary))].filter((it) => !mapFor(it).official && !existsSync(mapFor(it).file));
+  if (need.length) {
+    mkdirSync(MAPCACHE, { recursive: true });
+    const deckDir = join(ROOT, 'output', month, 'deck-book', lang);
+    const { readdirSync } = await import('node:fs');
+    const p = await browser.newPage({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: 2 });
+    for (const it of need) {
+      const f = readdirSync(deckDir).find((n) => n.endsWith(`-${slug(it)}.html`));
+      if (!f) throw new Error(`No drawn map for ${it}: run build-deck-book.mjs ${month} ${lang} first`);
+      await p.goto('file://' + join(deckDir, f));
+      await p.addStyleTag({ content: '.mapnote{display:none!important}' });
+      await p.locator('.mapwrap svg').first().screenshot({ path: mapFor(it).file });
+    }
+    await p.close();
+  }
+}
 const grounds = ['ivory', 'riverbed', 'ivory', 'baroque'];
 const jobs = [
   ['carousel-01', 1080, 1350, openingCard()],
@@ -314,9 +373,8 @@ const jobs = [
   ['square', 1080, 1080, square()],
 ];
 
-const browser = await chromium.launch();
 for (const [name, w, h, body] of jobs) {
-  writeFileSync(join(SRC, `${name}.html`), page(w, h, body, false));
+  writeFileSync(join(SRC, `${name}.html`), page(w, h, body.replace(/data:image\/(png|jpeg);base64,[A-Za-z0-9+\/=]+/g, 'map-embedded-at-render'), false));
   const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1 });
   const p = await ctx.newPage();
   await p.setContent(page(w, h, body, true), { waitUntil: 'load' });
